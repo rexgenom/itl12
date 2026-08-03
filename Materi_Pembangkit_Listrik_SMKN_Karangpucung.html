@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Pusat Pembangkit Listrik | TITL SMK N Karangpucung</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animated Background Elements */
+        .bg-shapes {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1; overflow: hidden; pointer-events: none;
+        }
+        .shape {
+            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.4;
+            animation: float 12s infinite alternate ease-in-out;
+        }
+        .shape-1 { width: 500px; height: 500px; background: var(--primary); top: -200px; left: -100px; }
+        .shape-2 { width: 600px; height: 600px; background: var(--secondary); bottom: -200px; right: -200px; animation-delay: -5s; }
+        .shape-3 { width: 400px; height: 400px; background: #0284c7; top: 40%; left: 20%; animation-delay: -2s; opacity: 0.2;}
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 80px) scale(1.1); }
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+        /* Header Area */
+        header { text-align: center; padding: 4rem 0 2rem 0; }
+        .badge { display: inline-block; padding: 0.5rem 1.5rem; background: rgba(59, 130, 246, 0.15); border: 1px solid var(--primary); border-radius: 99px; font-size: 0.9rem; font-weight: 600; color: #93c5fd; margin-bottom: 1.5rem; letter-spacing: 1px;}
+        h1 { font-size: 3.5rem; font-weight: 800; background: linear-gradient(135deg, #60a5fa, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; line-height: 1.2;}
+        .subtitle { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto; }
+
+        /* Navigation Tabs */
+        nav { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; position: sticky; top: 1rem; z-index: 100; padding: 1rem; border-radius: 24px; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); border: 1px solid var(--card-border); }
+        .nav-btn {
+            padding: 0.75rem 1.5rem; background: transparent; border: 1px solid transparent;
+            border-radius: 12px; color: var(--text-muted); cursor: pointer; transition: all 0.3s; font-weight: 600; font-size: 1rem;
+        }
+        .nav-btn:hover { color: var(--text-main); background: rgba(255,255,255,0.05); }
+        .nav-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 15px var(--primary-glow); }
+
+        /* Content Sections */
+        .section { display: none; animation: fadeIn 0.5s ease forwards; opacity: 0; transform: translateY(20px); }
+        .section.active { display: block; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+        
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-header h2 { font-size: 2.5rem; color: white; margin-bottom: 0.5rem; }
+        .section-header p { color: var(--text-muted); }
+
+        /* Grid for Materi */
+        .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+        .topic-card { padding: 0; transition: transform 0.3s, background 0.3s, box-shadow 0.3s; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+        .topic-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.15); }
+        .topic-img { width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid rgba(255,255,255,0.1); transition: transform 0.5s; }
+        .topic-card:hover .topic-img { transform: scale(1.05); }
+        .topic-img-wrapper { overflow: hidden; width: 100%; height: 180px; }
+        .topic-content { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+        .topic-icon { font-size: 1.5rem; background: rgba(59, 130, 246, 0.1); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 1rem; color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); margin-top: -40px; position: relative; z-index: 2; box-shadow: 0 4px 10px rgba(0,0,0,0.5); background-color: var(--bg-color); }
+        .topic-card h3 { font-size: 1.3rem; color: #f1f5f9; margin-bottom: 0.8rem; }
+        .topic-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; flex: 1; }
+        .real-world { margin-top: auto; padding: 1rem; background: rgba(16, 185, 129, 0.1); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; font-size: 0.9rem; color: #d1fae5; line-height: 1.5; }
+
+        /* Simulator UI */
+        .sim-wrapper { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; }
+        @media (max-width: 900px) { .sim-wrapper { grid-template-columns: 1fr; } }
+        .sim-panel { padding: 2.5rem; }
+        .sim-panel h3 { margin-bottom: 1.5rem; color: #e2e8f0; font-size: 1.5rem; border-bottom: 1px solid var(--card-border); padding-bottom: 1rem;}
+        
+        .control-group { margin-bottom: 2rem; }
+        .control-group label { display: flex; justify-content: space-between; margin-bottom: 0.8rem; font-weight: 600; color: #cbd5e1; }
+        .control-value { color: var(--primary); font-weight: 800; }
+        input[type="range"] { 
+            -webkit-appearance: none; width: 100%; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.1); outline: none; cursor: pointer; 
+        }
+        input[type="range"]::-webkit-slider-thumb { 
+            -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); cursor: pointer; box-shadow: 0 0 10px var(--primary-glow); transition: transform 0.1s;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .indicator { background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--card-border); text-align: center; }
+        .indicator h4 { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;}
+        .indicator-value { font-size: 2.5rem; font-weight: 800; color: white; transition: color 0.3s; }
+        
+        .meter { background: rgba(255,255,255,0.05); height: 8px; border-radius: 4px; overflow: hidden; margin-top: 1rem; }
+        .meter-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s, background 0.3s; }
+        
+        .status-box { grid-column: 1 / -1; padding: 1.5rem; border-radius: 16px; text-align: center; font-weight: 600; font-size: 1.2rem; margin-top: 1rem; border: 1px solid transparent; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+        
+        /* Status Colors */
+        .status-normal { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: #34d399; }
+        .status-warning { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: #fbbf24; }
+        .status-danger { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.3); color: #f87171; animation: pulse 2s infinite; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        /* Case Studies */
+        .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; }
+        @media (max-width: 600px) { .case-grid { grid-template-columns: 1fr; } }
+        .case-card { padding: 2.5rem; border-left: 4px solid var(--secondary); position: relative; }
+        .case-card::before { content: "STUDI KASUS"; position: absolute; top: 1.5rem; right: 1.5rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; color: var(--secondary); background: rgba(139, 92, 246, 0.1); padding: 0.3rem 0.8rem; border-radius: 4px; }
+        .case-card h3 { color: #e9d5ff; margin: 1rem 0 1.5rem 0; font-size: 1.4rem; }
+        .case-card ul { margin-top: 1rem; margin-left: 1.5rem; color: var(--text-muted); }
+        .case-card li { margin-bottom: 0.5rem; }
+
+        /* Evaluation Quiz */
+        .quiz-container { max-width: 800px; margin: 0 auto; padding: 3rem; }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--card-border); padding-bottom: 1rem;}
+        .progress-text { color: var(--primary); font-weight: 600; }
+        
+        .question-block { display: none; }
+        .question-block.active { display: block; animation: slideIn 0.4s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+        
+        .question-text { font-size: 1.4rem; font-weight: 600; margin-bottom: 2rem; color: white; }
+        .options { display: flex; flex-direction: column; gap: 1rem; }
+        .option { padding: 1.2rem 1.5rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; cursor: pointer; transition: all 0.2s; font-size: 1.1rem; display: flex; align-items: center; gap: 1rem;}
+        .option:hover:not(.disabled) { background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.4); transform: translateX(5px); }
+        .option-letter { background: rgba(255,255,255,0.1); width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 600; font-size: 0.9rem; }
+        
+        .option.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--accent); color: white; }
+        .option.correct .option-letter { background: var(--accent); color: white; }
+        .option.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--danger); color: white; }
+        .option.wrong .option-letter { background: var(--danger); color: white; }
+        .option.disabled { cursor: default; opacity: 0.7; }
+
+        .btn { padding: 1rem 2rem; background: var(--primary); border: none; border-radius: 12px; color: white; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.2s; margin-top: 2rem; width: 100%; display: none;}
+        .btn:hover { background: #2563eb; box-shadow: 0 10px 20px var(--primary-glow); }
+        .btn.visible { display: block; }
+        
+        .result-box { text-align: center; display: none; padding: 3rem; }
+        .result-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .score { font-size: 5rem; font-weight: 800; background: linear-gradient(135deg, #34d399, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 1rem 0; line-height: 1;}
+        .result-msg { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem; }
+
+        footer { text-align: center; padding: 3rem 0; color: #475569; font-size: 0.9rem; margin-top: 5rem; border-top: 1px solid rgba(255,255,255,0.05); }
+
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="badge">Kelas 12 TITL - SMK Negeri Karangpucung</div>
+            <h1>Masalah Utama Pusat Pembangkit Listrik</h1>
+            <p class="subtitle">Eksplorasi interaktif tentang tantangan operasional, manajemen, dan perkembangan teknologi dalam industri pembangkitan tenaga listrik.</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="glass">
+            <button class="nav-btn active" onclick="switchTab('materi')">📚 Materi Utama</button>
+            <button class="nav-btn" onclick="switchTab('simulator')">🎛️ Simulator Operasi</button>
+            <button class="nav-btn" onclick="switchTab('studi-kasus')">📋 Studi Kasus</button>
+            <button class="nav-btn" onclick="switchTab('evaluasi')">📝 Evaluasi</button>
+        </nav>
+
+        <!-- SECTION: MATERI -->
+        <section id="materi" class="section active">
+            <div class="section-header">
+                <h2>Topik Pembahasan</h2>
+                <p>9 Aspek penting dalam operasional pusat pembangkit listrik</p>
+            </div>
+            <div class="topics-grid">
+                
+                <div class="topic-card glass">
+                    <div class="topic-img-wrapper">
+                        <img class="topic-img" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=80" alt="Smart Grid">
+                    </div>
+                    <div class="topic-content">
+                        <div class="topic-icon">⚡</div>
+                        <h3>a) Penyediaan Energi Pintar</h3>
+                        <p>Integrasi teknologi <i>Smart Grid</i> untuk memonitor dan mengelola suplai energi primer secara otomatis. Bertujuan mengoptimalkan penggunaan bahan bakar konvensional dan mengintegrasikannya dengan energi terbarukan.</p>
+                        <div class="real-world">
+                            <strong>🌍 Contoh Nyata:</strong> PLTS Terapung Cirata (Purwakarta) terintegrasi dengan jaringan pintar Jawa-Bali untuk mendistribusikan energi surya saat cuaca cerah, dan menyeimbangkannya dengan PLTU saat mendung.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card glass">
+                    <div class="topic-img-wrapper">
+                        <img class="topic-img" src="https://images.unsplash.com/photo-1542385151-efd9000785a0?auto=format&fit=crop&w=600&q=80" alt="Cooling Tower">
+                    </div>
+                    <div class="topic-content">
+                        <div class="topic-icon">💧</div>
+                        <h3>b) Penyediaan Air Pendingin</h3>
+                        <p>Pembangkit termal membutuhkan air dalam volume raksasa untuk kondensor. Masalah utamanya adalah ketersediaan sumber air dan risiko <b>Polusi Termal</b> (air buangan bersuhu tinggi yang dapat merusak ekosistem sungai/laut).</p>
+                        <div class="real-world">
+                            <strong>🌍 Contoh Nyata:</strong> PLTU Paiton di Probolinggo menggunakan sistem pendingin air laut terbuka. Air laut disedot untuk mendinginkan uap, lalu dikembalikan ke laut dengan suhu yang dikontrol ketat agar tidak merusak terumbu karang.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card glass">
+                    <div class="topic-img-wrapper">
+                        <img class="topic-img" src="https://images.pexels.com/photos/2569842/pexels-photo-2569842.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Pollution and Waste">
+                    </div>
+                    <div class="topic-content">
+                        <div class="topic-icon">🏭</div>
+                        <h3>c) Masalah Limbah</h3>
+                        <p>Meliputi limbah padat (FABA - <i>Fly Ash & Bottom Ash</i> dari batubara), emisi gas buang (CO2, SOx, NOx penyebab hujan asam), serta limbah cair dari proses pemurnian air (water treatment).</p>
+                        <div class="real-world">
+                            <strong>🌍 Contoh Nyata:</strong> Penggunaan teknologi Electrostatic Precipitator (ESP) di PLTU Suralaya untuk menangkap debu batubara sebelum keluar dari cerobong (chimney) agar tidak menjadi polusi udara bagi warga sekitar.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card glass">
+                    <div class="topic-img-wrapper">
+                        <img class="topic-img" src="https://images.pexels.com/photos/190574/pexels-photo-190574.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Industrial Noise Turbine">
+                    </div>
+                    <div class="topic-content">
+                        <div class="topic-icon">🔊</div>
+                        <h3>d) Masalah Kebisingan</h3>
+                        <p>Putaran turbin, generator, dan pompa boiler (BFP) menghasilkan tingkat kebisingan tinggi (>90 dB). Membutuhkan insulasi akustik, <i>silencer</i>, dan wajibnya penggunaan <i>Ear Plug/Muff</i> bagi operator.</p>
+                        <div class="real-world">
+                            <strong>🌍 Contoh Nyata:</strong> Area turbin gas di PLTGU Muara Karang menghasilkan tingkat suara hingga lebih dari 100 dB. Ruangan turbin diberi <i>acoustic enclosure</i> (dinding peredam) untuk mengurangi bising ke pemukiman Pluit.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card glass">
+                    <div class="topic-img-wrapper">
+                        <img class="topic-img" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80" alt="Control Room">
+                    </div>
+                    <div class="topic-content">
+                        <div class="topic-icon">⚙️</div>
+                        <h3>e) Operasi</h3>
+                        <p>Tantangan dalam mengatur prosedur start-up, sinkronisasi ke jaringan interkoneksi, penyesuaian beban (load following), hingga shut-down dengan aman tanpa merusak komponen akibat tegangan termal.</p>
+                        <div class="real-world">
+                            <strong>🌍 Contoh Nyata:</strong> Di Control Room (CCR), operator memantau layar DCS (Distributed Control System) untuk menyinkronkan tegangan dan frekuensi sebelum menyambungkannya ke sistem interkoneksi Jawa-Bali.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card glass">
+                    <div class="topic-img-wrapper">
+                        <img class="topic-img" src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=600&q=80" alt="Maintenance">
+                    </div>
+                    <div class="topic-content">
+                        <div class="topic-icon">🔧</div>
+                        <h3>f) Pemeliharaan</h3>
+                        <p>Pembangkit harus memadukan <i>Preventive</i> (pencegahan rutin), <i>Predictive</i> (memantau vibrasi/suhu alat), dan <i>Corrective Maintenance</i> untuk mencegah <i>Forced Outage</i> (mati mendadak).</p>
+                        <div class="real-world">
+                            <strong>🌍 Contoh Nyata:</strong> Penggunaan kamera <i>Thermal Infrared</i> oleh teknisi pemeliharaan untuk mendeteksi *hotspot* (titik panas berlebih) pada koneksi trafo utama sebelum trafo tersebut terbakar.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card glass">
+                    <div class="topic-img-wrapper">
+                        <img class="topic-img" src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Broken equipment fault">
+                    </div>
+                    <div class="topic-content">
+                        <div class="topic-icon">⚠️</div>
+                        <h3>g) Gangguan dan Kerusakan</h3>
+                        <p>Masalah kritis seperti <i>Trip</i> akibat beban lebih, hubung singkat stator generator, kebocoran pipa boiler (<i>tube leak</i>), hingga patahnya sudu turbin akibat material asing.</p>
+                        <div class="real-world">
+                            <strong>🌍 Contoh Nyata:</strong> Kejadian pemadaman massal (Blackout) yang dipicu oleh gangguan transmisi (pohon sengon) sehingga menyebabkan seluruh pembangkit di barat *trip* (mati darurat) untuk melindungi generator.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card glass">
+                    <div class="topic-img-wrapper">
+                        <img class="topic-img" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80" alt="Power Plant Construction">
+                    </div>
+                    <div class="topic-content">
+                        <div class="topic-icon">📈</div>
+                        <h3>h) Pengembangan Pembangkit</h3>
+                        <p>Perencanaan penambahan kapasitas (<i>Repowering</i>), perpanjangan umur operasi (<i>Life Extension Program</i>), dan modifikasi peralatan untuk menekan emisi gas buang.</p>
+                        <div class="real-world">
+                            <strong>🌍 Contoh Nyata:</strong> Pembangunan proyek PLTU Jawa 9 & 10 di Suralaya sebagai langkah pengembangan untuk menggantikan blok pembangkit lama yang sudah tidak efisien dengan teknologi yang lebih modern.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topic-card glass">
+                    <div class="topic-img-wrapper">
+                        <img class="topic-img" src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=600&q=80" alt="Future Technology Solar Wind">
+                    </div>
+                    <div class="topic-content">
+                        <div class="topic-icon">🚀</div>
+                        <h3>i) Perkembangan Teknologi</h3>
+                        <p>Transisi menuju teknologi boiler <i>Ultra-Supercritical</i>, pembangkit siklus ganda (CCGT), penerapan <i>Carbon Capture</i>, serta penggunaan AI dan <i>Digital Twin</i> untuk efisiensi.</p>
+                        <div class="real-world">
+                            <strong>🌍 Contoh Nyata:</strong> PLTU Jawa 7 di Banten yang menggunakan teknologi <i>Ultra-Supercritical</i> (USC) yang mendidihkan air pada tekanan sangat tinggi, sehingga pembakaran batubara lebih sedikit namun listrik lebih besar.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION: SIMULATOR -->
+        <section id="simulator" class="section">
+            <div class="section-header">
+                <h2>Simulator Operasi PLTU Sederhana</h2>
+                <p>Atur pasokan bahan bakar dan air pendingin untuk menjaga keseimbangan daya dan suhu.</p>
+            </div>
+            
+            <div class="sim-wrapper">
+                <!-- Panel Kontrol -->
+                <div class="sim-panel glass">
+                    <h3>Panel Kendali Operator</h3>
+                    
+                    <div class="control-group">
+                        <label>
+                            <span>Pasokan Batubara (Beban)</span>
+                            <span class="control-value" id="val-fuel">50%</span>
+                        </label>
+                        <input type="range" id="sim-fuel" min="0" max="100" value="50">
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 0.5rem;">Meningkatkan daya, tapi menaikkan suhu dan emisi.</p>
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            <span>Aliran Air Pendingin (Kondensor)</span>
+                            <span class="control-value" id="val-water">50%</span>
+                        </label>
+                        <input type="range" id="sim-water" min="0" max="100" value="50">
+                        <p style="font-size: 0.8rem; color: #64748b; margin-top: 0.5rem;">Menurunkan suhu sistem, mencegah overheat.</p>
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            <span>Efisiensi Filter Limbah (ESP)</span>
+                            <span class="control-value" id="val-filter">80%</span>
+                        </label>
+                        <input type="range" id="sim-filter" min="0" max="100" value="80">
+                    </div>
+                </div>
+
+                <!-- Dashboard Indikator -->
+                <div class="sim-panel glass">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                        <h3 style="margin: 0; border: none; padding: 0;">Dashboard Monitoring</h3>
+                        <button id="btn-start-sim" class="btn visible" style="margin: 0; padding: 0.5rem 1rem; width: auto; font-size: 0.9rem;">Mulai Tantangan (60s)</button>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="indicator" style="background: rgba(59, 130, 246, 0.1); border-color: var(--primary);">
+                            <h4 style="color: #93c5fd;">Target Beban Jaringan</h4>
+                            <div class="indicator-value" id="ind-target" style="color: #60a5fa;">---</div>
+                            <p style="font-size: 0.75rem; color: #93c5fd; margin-top: 0.5rem;" id="time-left">Waktu: 60s</p>
+                        </div>
+
+                        <div class="indicator">
+                            <h4>Daya Aktual (MW)</h4>
+                            <div class="indicator-value" id="ind-power">0</div>
+                            <div class="meter"><div class="meter-fill" id="bar-power" style="width: 0%;"></div></div>
+                        </div>
+                        
+                        <div class="indicator">
+                            <h4>Suhu Sistem (°C)</h4>
+                            <div class="indicator-value" id="ind-temp">50</div>
+                            <div class="meter"><div class="meter-fill" id="bar-temp" style="width: 10%;"></div></div>
+                        </div>
+
+                        <div class="indicator">
+                            <h4>Emisi / Polusi</h4>
+                            <div class="indicator-value" id="ind-emisi" style="font-size: 1.5rem;">Rendah</div>
+                            <div class="meter"><div class="meter-fill" id="bar-emisi" style="width: 0%; background: var(--accent);"></div></div>
+                        </div>
+
+                        <div class="indicator" style="grid-column: 1 / -1; background: rgba(16, 185, 129, 0.1);">
+                            <h4>Skor Efisiensi</h4>
+                            <div class="indicator-value" id="ind-score" style="color: #34d399;">0</div>
+                        </div>
+                        
+                        <div class="status-box status-normal" id="sim-status">
+                            <span>✅</span> Tekan 'Mulai Tantangan' untuk memulai simulasi.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: STUDI KASUS -->
+        <section id="studi-kasus" class="section">
+            <div class="section-header">
+                <h2>Studi Kasus Lapangan</h2>
+                <p>Analisis kondisi nyata yang sering terjadi di Pusat Pembangkit Listrik.</p>
+            </div>
+
+            <div class="case-grid">
+                <div class="case-card glass">
+                    <div style="border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem;">
+                        <img src="https://images.unsplash.com/photo-1542385151-efd9000785a0?auto=format&fit=crop&w=600&q=80" alt="Cooling Tower Kemarau" style="width: 100%; height: 220px; object-fit: cover; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    </div>
+                    <h3>Kasus 1: Krisis Air Pendingin di Musim Kemarau (PLTU)</h3>
+                    <p><b>Situasi:</b> Sebuah PLTU yang mengandalkan debit air laut/sungai mengalami masalah saat terjadi pendangkalan ekstrim di area <i>Water Intake</i>. Pompa pendingin utama (Circulating Water Pump) gagal menarik air dengan volume yang cukup menuju Kondensor.</p>
+                    <p><b>Dampak:</b> Proses kondensasi uap buang dari turbin terganggu, memicu hilangnya ruang hampa (vakum) di kondensor. Hal ini memaksa suhu sistem melonjak mendekati batas kritis (Overheat).</p>
+                    <p><b>Tindakan Operator (Operasi & Pemeliharaan):</b></p>
+                    <ul>
+                        <li>Melakukan <i>Derating</i> paksa secara instan (mengurangi beban suplai batubara secara manual) agar suhu uap turun.</li>
+                        <li>Memaksimalkan <i>Cooling Tower</i> tambahan atau mengoperasikan pompa cadangan.</li>
+                        <li>Melakukan pengerukan darurat pada sedimentasi lumpur di area <i>intake</i>.</li>
+                    </ul>
+                </div>
+
+                <div class="case-card glass">
+                    <div style="border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem;">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80" alt="Paving Block FABA" style="width: 100%; height: 220px; object-fit: cover; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    </div>
+                    <h3>Kasus 2: Pemanfaatan Limbah FABA Menjadi Berkah</h3>
+                    <p><b>Situasi:</b> PLTU skala besar biasanya menghasilkan ribuan ton limbah abu terbang (Fly Ash) dan abu dasar (Bottom Ash) alias FABA. Limbah ini jika dibiarkan akan memakan lahan penampungan yang luas dan berpotensi mencemari udara tertiup angin.</p>
+                    <p><b>Inovasi (Pengembangan & Teknologi):</b></p>
+                    <ul>
+                        <li>Pembangkit menjalin kemitraan strategis dengan pabrik semen. <i>Fly ash</i> disedot langsung dan dimanfaatkan sebagai substitusi material pozzolan, membuat konstruksi semen lebih kuat.</li>
+                        <li><i>Bottom ash</i> didaur ulang dengan mesin press menjadi paving block, batako, dan campuran aspal pengecoran jalan untuk fasilitas desa di ring 1 PLTU.</li>
+                        <li><b>Hasil:</b> Menerapkan prinsip <i>Zero Waste</i> dan menyerap tenaga kerja lokal.</li>
+                    </ul>
+                </div>
+                
+                <div class="case-card glass" style="grid-column: 1 / -1; max-width: 800px; margin: 0 auto;">
+                    <div style="border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem;">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80" alt="Gangguan Transmisi SUTET" style="width: 100%; height: 260px; object-fit: cover; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    </div>
+                    <h3>Kasus 3: Blackout Akibat Gangguan Transmisi SUTET (Sistem Jawa-Bali)</h3>
+                    <p><b>Situasi:</b> Terjadi gangguan (trip) beruntun pada sirkuit SUTET 500 kV akibat pohon yang terlalu tinggi menyentuh kabel transmisi (hubung singkat ke tanah). Pembangkit raksasa di timur tidak bisa mengirim listrik ke arah barat, menyebabkan hilangnya sinkronisasi frekuensi jaringan secara tiba-tiba.</p>
+                    <p><b>Dampak:</b> Beban generator pembangkit melonjak drastis (Load Rejection). Sistem proteksi mendeteksi anomali overspeed/underfrequency dan langsung memutus putaran turbin (Trip / Blackout) untuk melindungi generator dari kehancuran mekanis.</p>
+                    <p><b>Penanganan & Pemulihan (Black Start):</b></p>
+                    <ul>
+                        <li>Unit pembangkit berupaya melakukan <i>House Load Operation</i> (pulau operasi lokal dimana pembangkit tetap menyala hanya untuk mensuplai pompa dan sistem internalnya sendiri).</li>
+                        <li>Berkoordinasi ketat dengan <i>Load Dispatch Center</i> (Pusat Pengatur Beban) untuk merestorasi tegangan secara bertahap dan menyinkronkan kembali frekuensi 50Hz sebelum disalurkan ke masyarakat.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: EVALUASI -->
+        <section id="evaluasi" class="section">
+            <div class="section-header">
+                <h2>Evaluasi Pemahaman</h2>
+                <p>Uji pengetahuanmu mengenai masalah utama pembangkit listrik.</p>
+            </div>
+
+            <div class="quiz-container glass" id="quiz-area">
+                <div class="quiz-header">
+                    <div class="progress-text">Soal <span id="q-current">1</span> dari <span id="q-total">5</span></div>
+                </div>
+                
+                <div id="quiz-questions">
+                    <!-- Pertanyaan akan di-render via JavaScript -->
+                </div>
+
+                <button class="btn" id="next-btn" onclick="nextQuestion()">Pertanyaan Selanjutnya ➔</button>
+            </div>
+
+            <div class="result-box glass" id="result-area">
+                <div class="result-icon" id="result-icon">🏆</div>
+                <h2>Evaluasi Selesai!</h2>
+                <div class="score" id="final-score">100</div>
+                <div class="result-msg" id="result-msg">Luar biasa! Pemahamanmu sangat mantap.</div>
+                <button class="btn visible" style="width: auto; margin: 0 auto;" onclick="resetQuiz()">Ulangi Evaluasi ↺</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Teknik Instalasi Tenaga Listrik (TITL) - SMK Negeri Karangpucung</p>
+            <p style="margin-top: 0.5rem; color: #475569;">Interactive Learning Module System</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- NAVIGATION LOGIC ---
+        function switchTab(tabId) {
+            // Update sections
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+
+            // Update buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(tabId)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // --- SIMULATOR LOGIC ---
+        const sFuel = document.getElementById('sim-fuel');
+        const sWater = document.getElementById('sim-water');
+        const sFilter = document.getElementById('sim-filter');
+        
+        const vFuel = document.getElementById('val-fuel');
+        const vWater = document.getElementById('val-water');
+        const vFilter = document.getElementById('val-filter');
+
+        const iPower = document.getElementById('ind-power');
+        const iTemp = document.getElementById('ind-temp');
+        const iEmisi = document.getElementById('ind-emisi');
+        
+        const bPower = document.getElementById('bar-power');
+        const bTemp = document.getElementById('bar-temp');
+        const bEmisi = document.getElementById('bar-emisi');
+        const sStatus = document.getElementById('sim-status');
+
+        let simInterval = null;
+        let simTime = 60;
+        let targetDemand = 0;
+        let score = 0;
+        let isSimRunning = false;
+        let currentTemp = 50;
+        
+        function startSimulation() {
+            if(isSimRunning) return;
+            isSimRunning = true;
+            simTime = 60;
+            score = 0;
+            currentTemp = 50;
+            targetDemand = Math.floor(Math.random() * 500) + 300; // 300-800
+            
+            document.getElementById('btn-start-sim').innerText = "Simulasi Berjalan...";
+            document.getElementById('btn-start-sim').disabled = true;
+            document.getElementById('ind-score').style.color = '#34d399';
+            
+            simInterval = setInterval(gameLoop, 1000);
+        }
+
+        document.getElementById('btn-start-sim').addEventListener('click', startSimulation);
+
+        function updateSimulatorUI() {
+            let fuel = parseInt(sFuel.value);
+            let water = parseInt(sWater.value);
+            let filter = parseInt(sFilter.value);
+
+            vFuel.innerText = fuel + '%';
+            vWater.innerText = water + '%';
+            vFilter.innerText = filter + '%';
+
+            let power = fuel * 10; 
+            let emission = fuel - (fuel * (filter/100));
+            if(emission < 0) emission = 0;
+
+            iPower.innerText = power;
+            bPower.style.width = (power/10) + '%';
+            document.getElementById('ind-target').innerText = isSimRunning ? targetDemand + ' MW' : '---';
+
+            iTemp.innerText = Math.floor(currentTemp);
+            let tempPerc = (currentTemp / 650) * 100;
+            if(tempPerc > 100) tempPerc = 100;
+            bTemp.style.width = tempPerc + '%';
+            
+            if(currentTemp > 500) bTemp.style.background = 'var(--danger)';
+            else if(currentTemp > 400) bTemp.style.background = 'var(--warning)';
+            else bTemp.style.background = 'var(--primary)';
+
+            let emisiText = "Rendah";
+            bEmisi.style.width = emission + '%';
+            if(emission > 60) { emisiText = "Tinggi (Polusi)"; bEmisi.style.background = 'var(--danger)'; }
+            else if(emission > 30) { emisiText = "Sedang"; bEmisi.style.background = 'var(--warning)'; }
+            else { bEmisi.style.background = 'var(--accent)'; }
+            iEmisi.innerText = emisiText;
+            
+            document.getElementById('ind-score').innerText = score;
+        }
+
+        function gameLoop() {
+            simTime--;
+            document.getElementById('time-left').innerText = `Waktu: ${simTime}s`;
+            
+            let fuel = parseInt(sFuel.value);
+            let water = parseInt(sWater.value);
+            let filter = parseInt(sFilter.value);
+            
+            let power = fuel * 10; 
+            let emission = fuel - (fuel * (filter/100));
+            
+            // Inertia on temp
+            let targetTemp = 50 + (fuel * 7.5) - (water * 4);
+            currentTemp += (targetTemp - currentTemp) * 0.15; // smooth transition
+            if(currentTemp < 40) currentTemp = 40;
+
+            // Fluctuating demand every 10 seconds
+            if(simTime % 10 === 0 && simTime > 0) {
+                targetDemand = Math.floor(Math.random() * 500) + 300; // 300-800
+                sStatus.className = 'status-box status-warning';
+                sStatus.innerHTML = `⚠️ INFO: Beban Jaringan berubah ke ${targetDemand} MW! Sesuaikan pasokan!`;
+                setTimeout(evaluateStatus, 3000);
+            } else {
+                evaluateStatus();
+            }
+
+            // Scoring logic
+            let diff = Math.abs(power - targetDemand);
+            if (diff <= 50) {
+                score += 15; // good matching
+            } else if (diff > 200) {
+                score -= 10; // big mismatch
+            }
+            
+            if (emission > 40) score -= 5; // pollution fine
+            
+            updateSimulatorUI();
+
+            // Fail states
+            if (currentTemp > 600) {
+                endSimulation("🚨 TRIP: Overheat! Sistem Pembangkit Padam. Skor Akhir: " + score);
+                return;
+            }
+
+            if(simTime <= 0) {
+                endSimulation("✅ Waktu Habis! Simulasi Selesai. Total Skor: " + score);
+            }
+        }
+        
+        function evaluateStatus() {
+            if(!isSimRunning) return;
+            let power = parseInt(sFuel.value) * 10;
+            let emission = parseInt(sFuel.value) - (parseInt(sFuel.value) * (parseInt(sFilter.value)/100));
+            let diff = Math.abs(power - targetDemand);
+
+            sStatus.className = 'status-box';
+            if (currentTemp > 550) {
+                sStatus.classList.add('status-danger');
+                sStatus.innerHTML = '🚨 BAHAYA: Suhu Mendekati 600°C! Segera Tambah Air Pendingin!';
+            } else if (diff > 150) {
+                sStatus.classList.add('status-warning');
+                sStatus.innerHTML = '⚠️ PERINGATAN: Pasokan Daya Tidak Sesuai Permintaan Jaringan!';
+            } else if (emission > 40) {
+                sStatus.classList.add('status-warning');
+                sStatus.innerHTML = '⚠️ PERINGATAN: Emisi Tinggi! Segera naikkan filter ESP!';
+            } else {
+                sStatus.classList.add('status-normal');
+                sStatus.innerHTML = '✅ Sistem Beroperasi Aman. Terus pertahankan daya!';
+            }
+        }
+
+        function endSimulation(msg) {
+            clearInterval(simInterval);
+            isSimRunning = false;
+            sStatus.innerHTML = msg;
+            let btn = document.getElementById('btn-start-sim');
+            btn.innerText = "Coba Lagi";
+            btn.disabled = false;
+            
+            if (msg.includes("TRIP")) {
+                sStatus.className = 'status-box status-danger';
+                document.getElementById('ind-score').style.color = '#ef4444';
+            } else {
+                sStatus.className = 'status-box status-normal';
+            }
+        }
+
+        sFuel.addEventListener('input', () => { 
+            if(!isSimRunning) { 
+                let p = parseInt(sFuel.value)*10; 
+                iPower.innerText = p; 
+                bPower.style.width = (p/10)+'%'; 
+            }
+        });
+        sFuel.addEventListener('input', updateSimulatorUI);
+        sWater.addEventListener('input', updateSimulatorUI);
+        sFilter.addEventListener('input', updateSimulatorUI);
+        
+        updateSimulatorUI(); // init
+
+        // --- QUIZ LOGIC ---
+        const quizData = [
+            {
+                q: "Apa dampak utama jika pasokan air pendingin ke kondensor berkurang drastis?",
+                opt: [
+                    "Daya listrik yang dihasilkan akan meningkat pesat",
+                    "Sistem akan overheat dan efisiensi pembangkit menurun",
+                    "Terjadi hubung singkat pada generator",
+                    "Bahan bakar akan terbakar lebih cepat",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 1
+            },
+            {
+                q: "Limbah padat sisa pembakaran batubara (FABA) dapat diatasi dengan cara...",
+                opt: [
+                    "Dibuang langsung ke aliran sungai terdekat",
+                    "Dibiarkan menumpuk di area terbuka agar tertiup angin",
+                    "Dimanfaatkan sebagai bahan baku semen atau paving block",
+                    "Dibakar ulang di dalam boiler",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 2
+            },
+            {
+                q: "Untuk mengatasi masalah kebisingan mesin (>90 dB) di area turbin, tindakan standar yang wajib bagi operator adalah...",
+                opt: [
+                    "Mematikan mesin saat bising",
+                    "Menggunakan APD berupa Ear Plug atau Ear Muff",
+                    "Bekerja dari jarak 5 meter tanpa pelindung",
+                    "Mengganti bahan bakar mesin",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 1
+            },
+            {
+                q: "Kegiatan memantau getaran (vibrasi) dan suhu bearing turbin secara berkala untuk mencegah kerusakan mendadak disebut...",
+                opt: [
+                    "Corrective Maintenance",
+                    "Breakdown Maintenance",
+                    "Predictive Maintenance",
+                    "Overhaul",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 2
+            },
+            {
+                q: "Penyediaan Energi Pintar (Smart Energy) pada pembangkit listrik modern bertujuan untuk...",
+                opt: [
+                    "Mengurangi jumlah pekerja secara drastis",
+                    "Menaikkan tarif dasar listrik",
+                    "Mengoptimalkan penggunaan bahan bakar dan integrasi dengan energi terbarukan",
+                    "Mengganti seluruh sistem kelistrikan menjadi DC",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 2
+            },
+            {
+                q: "Tujuan utama dari penerapan teknologi SCADA pada operasi pembangkit listrik adalah...",
+                opt: [
+                    "Menghilangkan kebutuhan akan teknisi",
+                    "Memantau dan mengontrol sistem pembangkit secara terpusat dan real-time",
+                    "Mengubah energi panas menjadi listrik",
+                    "Menurunkan tegangan transmisi",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 1
+            },
+            {
+                q: "Pada PLTU, jika kualitas batubara menurun (nilai kalori rendah), maka dampak operasional utamanya adalah...",
+                opt: [
+                    "Konsumsi batubara harus ditambah untuk mencapai daya output yang sama",
+                    "Suhu boiler akan meningkat tajam melebihi batas",
+                    "Kipas pendingin akan berhenti otomatis",
+                    "Beban generator akan otomatis turun",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 0
+            },
+            {
+                q: "Alat penangkap debu (fly ash) pada aliran gas buang cerobong PLTU yang menggunakan prinsip elektrostatis tegangan tinggi disebut...",
+                opt: [
+                    "Cooling Tower",
+                    "Flue Gas Desulfurization (FGD)",
+                    "Electrostatic Precipitator (ESP)",
+                    "Condensate Extraction Pump",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 2
+            },
+            {
+                q: "Apa yang dimaksud dengan 'Black Start' pada pembangkit listrik?",
+                opt: [
+                    "Memulai pembakaran batubara dengan warna hitam pekat",
+                    "Pemadaman bergilir pada area tertentu",
+                    "Menghidupkan unit pembangkit tanpa bantuan daya listrik dari jaringan luar saat pemadaman total",
+                    "Sistem pengecatan pada peralatan trafo",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 2
+            },
+            {
+                q: "Pemeliharaan yang dilakukan secara rutin dan terjadwal berdasarkan jam kerja operasi mesin, tanpa menunggu ada kerusakan, disebut...",
+                opt: [
+                    "Preventive Maintenance",
+                    "Corrective Maintenance",
+                    "Reactive Maintenance",
+                    "Emergency Maintenance",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 0
+            },
+            {
+                q: "Masalah utama yang sering terjadi pada pipa Kondensor akibat penggunaan air laut sebagai air pendingin adalah...",
+                opt: [
+                    "Tekanan uap menjadi terlalu tinggi",
+                    "Bio-fouling (kerang/teritip) dan korosi pada pipa",
+                    "Boiler akan kelebihan air",
+                    "Trafo menjadi kepanasan",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 1
+            },
+            {
+                q: "Teknologi Smart Grid memungkinkan pembangkit untuk...",
+                opt: [
+                    "Mengirimkan listrik secara nirkabel",
+                    "Berhenti beroperasi tanpa peringatan",
+                    "Menyesuaikan produksi energi secara otomatis dengan membaca data beban masyarakat secara real-time",
+                    "Memproduksi listrik tanpa energi primer",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 2
+            },
+            {
+                q: "Gas buang SOx (Sulfur Oksida) berpotensi menyebabkan hujan asam. Teknologi yang digunakan di cerobong pembangkit untuk menyerap gas tersebut adalah...",
+                opt: [
+                    "Silencer",
+                    "Flue Gas Desulfurization (FGD)",
+                    "Deaerator",
+                    "Economizer",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 1
+            },
+            {
+                q: "Batas aman paparan kebisingan (Nilai Ambang Batas) untuk pekerja di area industri selama 8 jam kerja sehari menurut standar K3 umumnya adalah sekitar...",
+                opt: [
+                    "60 dB",
+                    "70 dB",
+                    "85 dB",
+                    "105 dB",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 2
+            },
+            {
+                q: "Salah satu contoh nyata pengembangan Pembangkit Listrik berbasis energi hijau (Green Energy) raksasa di Indonesia adalah...",
+                opt: [
+                    "PLTU Suralaya",
+                    "PLTS Terapung Waduk Cirata",
+                    "PLTG Muara Karang",
+                    "PLTU Paiton",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 1
+            },
+            {
+                q: "Jika terjadi gangguan hubung singkat (short circuit) tiba-tiba pada jaringan transmisi 500kV, maka generator pembangkit umumnya akan mengalami...",
+                opt: [
+                    "Overspeed akibat kehilangan beban (Load Rejection) secara mendadak",
+                    "Peningkatan efisiensi secara drastis",
+                    "Penurunan tegangan namun daya meningkat tajam",
+                    "Suhu kondensor langsung turun",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 0
+            },
+            {
+                q: "Tujuan utama dari proses penjernihan di Water Treatment Plant (WTP) sebelum air baku masuk ke dalam sistem Boiler adalah...",
+                opt: [
+                    "Agar air bisa langsung diminum pekerja",
+                    "Mencegah timbulnya kerak (scaling) dan korosi pada pipa-pipa Boiler",
+                    "Untuk mendinginkan minyak pelumas turbin",
+                    "Agar proses pembakaran batubara lebih panas",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 1
+            },
+            {
+                q: "Peralatan utama di area pembangkit yang berfungsi menaikkan tegangan dari generator (misal 11 kV) menjadi tegangan ekstra tinggi untuk ditransmisikan (misal 500 kV) adalah...",
+                opt: [
+                    "Step-Down Transformer",
+                    "Current Transformer (CT)",
+                    "Generator Circuit Breaker (GCB)",
+                    "Step-Up Transformer",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 3
+            },
+            {
+                q: "Limbah panas (Thermal Pollution) dari air pendingin PLTU yang dibuang kembali ke laut dapat merusak ekosistem laut. Cara mengatasinya adalah...",
+                opt: [
+                    "Membangun kanal pembuangan yang panjang (Outfall) agar suhu air turun secara perlahan",
+                    "Memasukkan bongkahan es ke laut",
+                    "Mencampur air limbah dengan bahan kimia pendingin",
+                    "Menutup saluran pembuangan sepenuhnya",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 0
+            },
+            {
+                q: "Istilah 'Derating' pada sistem operasi pusat pembangkit listrik berarti...",
+                opt: [
+                    "Menaikkan daya generator melebihi kapasitas desainnya",
+                    "Menurunkan/membatasi kapasitas beban daya maksimum karena adanya kerusakan parsial peralatan bantu",
+                    "Mengganti seluruh sistem kelistrikan dari AC ke DC",
+                    "Menyalakan unit pembangkit pertama kali setelah dibangun",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 1
+            },
+            {
+                q: "Dalam manajemen pemeliharaan, pekerjaan besar-besaran yang membongkar hampir seluruh komponen turbin dan generator untuk inspeksi menyeluruh biasanya disebut...",
+                opt: [
+                    "Daily Inspection",
+                    "Routine Maintenance",
+                    "Overhaul",
+                    "Calibration",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 2
+            },
+            {
+                q: "Pembangkit Listrik Tenaga Bayu (Angin) / PLTB sering menghadapi masalah 'Intermittency', yang artinya...",
+                opt: [
+                    "Baling-baling mudah patah akibat burung terbang",
+                    "Ketersediaan energi angin yang tidak stabil/terputus-putus tergantung cuaca",
+                    "Suara turbin angin mengganggu komunikasi radio",
+                    "Angin membawa terlalu banyak polusi udara",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 1
+            },
+            {
+                q: "Untuk meredam kebisingan hebat saat katup pelepas uap bertekanan tinggi (Safety Valve) terbuka darurat, alat yang dipasang di ujung pipa buang adalah...",
+                opt: [
+                    "Silencer / Muffler",
+                    "Condenser",
+                    "Air Heater",
+                    "Stator",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 0
+            },
+            {
+                q: "Penerapan Artificial Intelligence (Kecerdasan Buatan) dalam operasional pembangkit masa depan utamanya digunakan untuk...",
+                opt: [
+                    "Mengganti seluruh peran manusia di area pabrik",
+                    "Menganalisis big data untuk memprediksi potensi kerusakan mesin sebelum terjadi (Predictive Analytics)",
+                    "Membuat laporan keuangan otomatis",
+                    "Mengendalikan cuaca di sekitar pembangkit",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 1
+            },
+            {
+                q: "Saat terjadi kondisi 'Beban Puncak' (Peak Load) di malam hari, jenis pembangkit yang paling responsif dan cepat dinyalakan untuk menjaga kestabilan jaringan adalah...",
+                opt: [
+                    "PLTU Batubara skala raksasa",
+                    "PLTN (Nuklir)",
+                    "Pembangkit Listrik Tenaga Gas (PLTG / Peaker Plant)",
+                    "PLT Geothermal (Panas Bumi)",
+                    "Tidak ada pernyataan yang benar"
+                ],
+                ans: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let quizScore = 0;
+        let hasAnswered = false;
+
+        const qContainer = document.getElementById('quiz-questions');
+        const nextBtn = document.getElementById('next-btn');
+
+        function initQuiz() {
+            document.getElementById('q-total').innerText = quizData.length;
+            qContainer.innerHTML = '';
+            
+            quizData.forEach((quiz, index) => {
+                let div = document.createElement('div');
+                div.className = `question-block ${index === 0 ? 'active' : ''}`;
+                div.id = `q-${index}`;
+                
+                let letters = ['A', 'B', 'C', 'D', 'E'];
+                let optsHTML = quiz.opt.map((o, i) => `
+                    <div class="option" onclick="checkAnswer(${index}, ${i}, this)">
+                        <div class="option-letter">${letters[i]}</div>
+                        <div>${o}</div>
+                    </div>
+                `).join('');
+
+                div.innerHTML = `
+                    <div class="question-text">${index + 1}. ${quiz.q}</div>
+                    <div class="options">${optsHTML}</div>
+                `;
+                qContainer.appendChild(div);
+            });
+        }
+
+        function checkAnswer(qIndex, optIndex, element) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            const correctAns = quizData[qIndex].ans;
+            const options = element.parentElement.children;
+
+            // Disable all
+            for(let i=0; i<options.length; i++) {
+                options[i].classList.add('disabled');
+            }
+
+            if (optIndex === correctAns) {
+                element.classList.add('correct');
+                quizScore += 4;
+            } else {
+                element.classList.add('wrong');
+                options[correctAns].classList.add('correct');
+            }
+
+            nextBtn.classList.add('visible');
+            if(currentQuestion === quizData.length - 1) {
+                nextBtn.innerText = "Lihat Hasil Akhir ➔";
+            }
+        }
+
+        function nextQuestion() {
+            document.getElementById(`q-${currentQuestion}`).classList.remove('active');
+            currentQuestion++;
+            
+            if(currentQuestion < quizData.length) {
+                document.getElementById(`q-${currentQuestion}`).classList.add('active');
+                document.getElementById('q-current').innerText = currentQuestion + 1;
+                hasAnswered = false;
+                nextBtn.classList.remove('visible');
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-area').style.display = 'none';
+            const resultArea = document.getElementById('result-area');
+            resultArea.style.display = 'block';
+            
+            document.getElementById('final-score').innerText = quizScore;
+            
+            let msg = "";
+            let icon = "🏆";
+            if(quizScore === 100) { msg = "Luar biasa! Kamu sangat menguasai materi pembangkit listrik!"; }
+            else if(quizScore >= 60) { msg = "Bagus! Pemahamanmu sudah cukup baik. Pelajari lagi bagian yang salah."; icon="👍";}
+            else { msg = "Kamu perlu mempelajari kembali materi ini. Jangan menyerah!"; icon="📚";}
+            
+            document.getElementById('result-msg').innerText = msg;
+            document.getElementById('result-icon').innerText = icon;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            quizScore = 0;
+            hasAnswered = false;
+            document.getElementById('q-current').innerText = "1";
+            document.getElementById('quiz-area').style.display = 'block';
+            document.getElementById('result-area').style.display = 'none';
+            nextBtn.classList.remove('visible');
+            nextBtn.innerText = "Pertanyaan Selanjutnya ➔";
+            initQuiz();
+        }
+
+        // Initialize
+        initQuiz();
+
+    </script>
+</body>
+</html>
