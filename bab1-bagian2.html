@@ -176,32 +176,12 @@
         .result-msg { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem; }
 
         footer { text-align: center; padding: 3rem 0; color: #475569; font-size: 0.9rem; margin-top: 5rem; border-top: 1px solid rgba(255,255,255,0.05); }
-        /* Mobile Only Warning */
-        #mobile-only-warning {
-            display: none;
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: #0f172a; z-index: 99999;
-            flex-direction: column; justify-content: center; align-items: center;
-            text-align: center; padding: 2rem;
-        }
-        @media screen and (min-width: 769px) {
-            #mobile-only-warning { display: flex; }
-            .container, .bg-shapes { display: none !important; }
-            body { overflow: hidden; background: #0f172a; }
-        }
+
 
     </style>
 </head>
 <body>
-    <!-- Mobile Only Overlay -->
-    <div id="mobile-only-warning">
-        <h1 style="font-size: 5rem; margin-bottom: 1rem; margin-top: 0;">📱</h1>
-        <h2 style="color: #fff; font-size: 2rem; margin-bottom: 1rem; margin-top: 0;">Akses Khusus HP</h2>
-        <p style="color: #cbd5e1; font-size: 1.2rem; max-width: 500px; margin: 0 auto; line-height: 1.6;">
-            Materi Pembangkit Listrik ini dirancang <b>eksklusif untuk perangkat Mobile / Smartphone</b> siswa.<br><br>
-            Silakan buka tautan atau file ini melalui HP Anda untuk pengalaman belajar yang maksimal.
-        </p>
-    </div>
+
 
     <!-- Background Animation -->
     <div class="bg-shapes">
