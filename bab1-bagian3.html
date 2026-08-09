@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Interaktif: Sistem Transmisi & Distribusi Listrik</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: var(--primary);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        nav h1 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--dark), #334155);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        section {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        h2.section-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        /* Card Layout for Content */
+        .grid-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s;
+            overflow: hidden; /* For images */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img {
+            width: calc(100% + 3rem);
+            height: 180px;
+            object-fit: cover;
+            margin-top: -1.5rem;
+            margin-left: -1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .real-world {
+            background: #fffbeb;
+            border-left-color: var(--secondary);
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .real-world::before {
+            content: "💡 Contoh Nyata: ";
+            font-weight: bold;
+            color: #b45309;
+        }
+
+        /* Simulation Game */
+        #game-container {
+            width: 100%;
+            height: 400px;
+            background: #e0f2fe;
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .dropzone-container {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .dropzone {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px dotted var(--gray);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--gray);
+        }
+
+        .drag-items {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .draggable {
+            padding: 0.8rem 1.2rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            cursor: grab;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .draggable:active {
+            cursor: grabbing;
+        }
+
+        .game-message {
+            margin-top: 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            height: 30px;
+            text-align: center;
+        }
+
+        /* Quiz */
+        .quiz-container {
+            display: none;
+        }
+        
+        .quiz-container.active {
+            display: block;
+        }
+
+        .question-card {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .option {
+            padding: 0.8rem 1rem;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            background: #e2e8f0;
+        }
+
+        .option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+
+        .option.correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .option.wrong {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .explanation {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #dcfce7;
+            border-left: 4px solid var(--success);
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        #score-container {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--dark);
+            color: var(--gray);
+            margin-top: 4rem;
+        }
+
+        /* Responsive Mobile Layout */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            .hero {
+                padding: 2rem 1rem;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            section {
+                padding: 1.5rem 1rem;
+                margin: 1.5rem 1rem;
+            }
+            .dropzone-container {
+                gap: 0.5rem;
+                margin-top: 1rem;
+            }
+            .dropzone {
+                width: 70px;
+                height: 70px;
+                font-size: 0.55rem;
+            }
+            .draggable {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            #game-container {
+                height: auto;
+                padding: 1.5rem 0.5rem;
+            }
+            .quiz-controls {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+            .quiz-controls .btn {
+                width: 100%;
+            }
+            #question-counter {
+                order: -1; /* Pindahkan nomor urut ke atas tombol di HP */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h1>⚡ EduListrik</h1>
+        <div class="nav-links">
+            <a href="#materi">Materi</a>
+            <a href="#simulasi">Simulasi</a>
+            <a href="#evaluasi">Evaluasi</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h2>Sistem Transmisi & Distribusi Energi Listrik</h2>
+        <p>Pelajari perjalanan energi listrik dari pembangkit hingga sampai ke rumahmu melalui modul interaktif ini.</p>
+    </div>
+
+    <main>
+        <!-- MATERI SECTION -->
+        <section id="materi">
+            <h2 class="section-title">Visualisasi Sistem Tenaga Listrik</h2>
+            
+            <svg viewBox="0 0 1000 250" width="100%" height="auto" style="background: #f8fafc; border-radius: 12px; margin-bottom: 2rem; border: 1px solid #e2e8f0; font-family: sans-serif; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);">
+                <!-- Grid Background -->
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                    </pattern>
+                    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#3b82f6" />
+                        <stop offset="25%" stop-color="#ef4444" />
+                        <stop offset="50%" stop-color="#eab308" />
+                        <stop offset="75%" stop-color="#f97316" />
+                        <stop offset="100%" stop-color="#10b981" />
+                    </linearGradient>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+                
+                <!-- Connecting Lines -->
+                <path d="M 100 120 L 900 120" stroke="url(#lineGrad)" stroke-width="6" fill="none" stroke-dasharray="8,4" />
+                
+                <!-- Nodes -->
+                <!-- Pembangkit -->
+                <g transform="translate(100, 120)">
+                    <circle r="35" fill="#2563eb" />
+                    <!-- Factory Icon -->
+                    <path d="M-15,10 L-15,-10 L-5,-10 L-5,10 Z M5,10 L5,-15 L15,-15 L15,10 Z M-20,10 L20,10 L20,15 L-20,15 Z" fill="white"/>
+                    <text y="55" text-anchor="middle" font-weight="bold" fill="#1e293b">Pembangkit</text>
+                    <text y="75" text-anchor="middle" font-size="12" fill="#64748b">11 - 24 kV</text>
+                </g>
+
+                <!-- Step Up -->
+                <g transform="translate(260, 120)">
+                    <circle r="25" fill="#ef4444" />
+                    <path d="M0,-12 L12,4 L-12,4 Z M-4,4 L4,4 L4,12 L-4,12 Z" fill="white" />
+                    <text y="55" text-anchor="middle" font-weight="bold" fill="#1e293b">Trafo Step-Up</text>
+                </g>
+
+                <!-- Transmisi -->
+                <g transform="translate(420, 120)">
+                    <circle r="35" fill="#eab308" />
+                    <!-- Tower Icon -->
+                    <path d="M-10,15 L0,-15 L10,15 M-12,5 L12,5 M-6,-5 L6,-5" stroke="white" stroke-width="3" fill="none" />
+                    <text y="55" text-anchor="middle" font-weight="bold" fill="#1e293b">SUTET</text>
+                    <text y="75" text-anchor="middle" font-size="12" fill="#64748b">150 - 500 kV</text>
+                </g>
+
+                <!-- Gardu Induk -->
+                <g transform="translate(580, 120)">
+                    <circle r="25" fill="#f97316" />
+                    <!-- Arrow Down -->
+                    <path d="M0,12 L-12,-4 L12,-4 Z M-4,-4 L4,-4 L4,-12 L-4,-12 Z" fill="white" />
+                    <text y="55" text-anchor="middle" font-weight="bold" fill="#1e293b">Gardu Induk</text>
+                </g>
+
+                <!-- Distribusi -->
+                <g transform="translate(740, 120)">
+                    <circle r="35" fill="#8b5cf6" />
+                    <!-- Pole -->
+                    <path d="M0,15 L0,-15 M-12,-5 L12,-5" stroke="white" stroke-width="4" fill="none" />
+                    <text y="55" text-anchor="middle" font-weight="bold" fill="#1e293b">SUTM / Trafo</text>
+                    <text y="75" text-anchor="middle" font-size="12" fill="#64748b">20 kV</text>
+                </g>
+
+                <!-- Rumah -->
+                <g transform="translate(900, 120)">
+                    <circle r="35" fill="#10b981" />
+                    <!-- House -->
+                    <path d="M-12,12 L-12,0 L0,-12 L12,0 L12,12 Z" fill="white" />
+                    <text y="55" text-anchor="middle" font-weight="bold" fill="#1e293b">Rumah</text>
+                    <text y="75" text-anchor="middle" font-size="12" fill="#64748b">220 Volt</text>
+                </g>
+            </svg>
+
+            <h2 class="section-title">1. Pendahuluan: Mengapa Butuh Transmisi?</h2>
+            <div class="card" style="margin-bottom: 2rem;">
+                <p>Energi listrik umumnya dibangkitkan di tempat yang jauh dari pusat beban (perkotaan/perumahan). Pembangkit Listrik Tenaga Air (PLTA) harus berada di bendungan sungai besar, Pembangkit Listrik Tenaga Panas Bumi (PLTP) berada di pegunungan, dan Pembangkit Listrik Tenaga Uap (PLTU) biasanya di pesisir pantai. Untuk mengirimkan listrik dari jarak ratusan kilometer tanpa kehilangan banyak energi (rugi-rugi daya akibat panas), tegangan listrik harus dinaikkan terlebih dahulu menjadi tegangan ekstra tinggi (misal: 150 kV atau 500 kV) melalui <strong>Transformator Step-Up</strong> di pembangkit.</p>
+            </div>
+
+            <h2 class="section-title">2. Sistem Transmisi Energi Listrik</h2>
+            <div class="grid-content">
+                <div class="card">
+                    <svg class="card-img" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="background: linear-gradient(to bottom, #bae6fd, #e0f2fe);">
+                        <rect x="0" y="180" width="400" height="20" fill="#166534" />
+                        <circle cx="350" cy="50" r="30" fill="#fde047" opacity="0.8" />
+                        <path d="M 180 180 L 200 40 L 220 180 Z" fill="none" stroke="#334155" stroke-width="4" />
+                        <path d="M 150 80 L 250 80 M 130 120 L 270 120" stroke="#334155" stroke-width="6" stroke-linecap="round" />
+                        <path d="M 195 40 L 190 80 L 210 80 Z M 190 80 L 180 120 L 220 120 Z M 180 120 L 185 180 L 215 180 Z" fill="none" stroke="#475569" stroke-width="2" />
+                        <path d="M 190 80 L 210 120 M 210 80 L 190 120 M 180 120 L 220 180 M 220 120 L 180 180" stroke="#475569" stroke-width="2" />
+                        <path d="M 150 80 L 150 100 M 250 80 L 250 100 M 130 120 L 130 140 M 270 120 L 270 140" stroke="#94a3b8" stroke-width="4" stroke-dasharray="2,2" />
+                        <path d="M 0 90 Q 75 110 150 100 T 400 90 M 0 130 Q 65 150 130 140 T 400 130 M 0 130 Q 135 150 270 140 T 400 130" fill="none" stroke="#1e293b" stroke-width="2" opacity="0.5" />
+                    </svg>
+                    <h3>a. Saluran Transmisi</h3>
+                    <p>Merupakan urat nadi utama penyaluran listrik antarkota/provinsi. Pada jaringan SUTET (Saluran Udara Tegangan Ekstra Tinggi), tegangan bisa mencapai 500 kV. Mengapa harus sangat tinggi? Karena menurut hukum fisika dasar (P = V x I), dengan besaran daya (P) yang konstan untuk disalurkan, jika tegangan (V) dinaikkan, maka arus (I) yang mengalir pada kabel akan mengecil. Arus yang kecil berarti kabel tidak cepat panas, sehingga meminimalkan <em>losses</em> (rugi-rugi energi terbuang jadi panas) selama menempuh perjalanan ratusan kilometer.</p>
+                    <div class="real-world">Tower-tower raksasa (biasanya berwarna perak) yang melintasi bukit, jalan tol, atau area persawahan luas adalah jalur tol kelistrikan (SUTET).</div>
+                </div>
+                <div class="card">
+                    <h3>b. Konduktor (Kabel Listrik Transmisi)</h3>
+                    <p>Kabel saluran udara dituntut harus ringan namun sangat kuat menahan tarikan gravitasi, angin, dan beban mekanis. Oleh karena itu, material tembaga jarang dipakai di transmisi udara karena terlalu berat dan mahal. Konduktor transmisi umumnya berbasis Aluminium:</p>
+                    <ul style="margin-top:0.5rem; margin-left: 1.2rem; margin-bottom: 0.5rem; font-size: 0.95rem;">
+                        <li><strong>AAC (All Aluminum Conductor):</strong> Konduktor aluminium murni. Konduktivitas baik, tapi rentan putus jika direntangkan terlalu jauh.</li>
+                        <li><strong>AAAC (All Aluminum Alloy Conductor):</strong> Terbuat dari paduan (alloy) aluminium. Jauh lebih kuat dari AAC, tahan karat, sering dipakai di daerah pesisir pantai yang udaranya korosif.</li>
+                        <li><strong>ACSR (Aluminum Conductor Steel Reinforced):</strong> Kabel aluminium dengan inti baja padat di tengahnya. Baja memberikan kekuatan tarik super tangguh untuk bentangan antartower yang sangat jauh (melintasi lembah), sedangkan lapisan aluminium di bagian luarnya berfungsi mengalirkan arus listrik. <em>Ini adalah standar paling umum pada tower transmisi kita!</em></li>
+                        <li><strong>ACAR (Aluminum Conductor Alloy Reinforced):</strong> Memadukan helaian kawat aluminium murni (untuk hantaran arus tinggi) yang melilit inti paduan aluminium (untuk kekuatan).</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>c. Isolator</h3>
+                    <p>Tower transmisi terbuat dari struktur besi baja yang dapat menghantarkan listrik. Agar arus 500 kV yang mematikan tidak mengalir ke tower (yang kemudian akan mengalir ke tanah dan membahayakan lingkungan sekitar), maka kabel konduktor digantung menggunakan isolator penyekat yang terbuat dari bahan porselen (keramik kaca), kaca <em>tempered</em> berlapis, atau material komposit polimer (misalnya karet silikon khusus).</p>
+                    <div class="real-world">Piringan-piringan kaca panjang yang terlihat berderet menempel di antara kabel dan lengan tower baja. Semakin tinggi tegangannya, semakin panjang pula untaian piringan isolator tersebut.</div>
+                </div>
+                <div class="card">
+                    <h3>d. Infrastruktur Tiang Penyangga (Tower)</h3>
+                    <p>Desain penyangga disesuaikan dengan kondisi lingkungan dan tegangan yang dibawa:</p>
+                    <ul style="margin-top:0.5rem; margin-left: 1.2rem; font-size: 0.95rem;">
+                        <li><strong>Lattice Tower (Menara Teralis Baja):</strong> Konstruksi besi baja bersilang-silang menyerupai jaring. Sangat stabil untuk segala kondisi medan berat (hutan, gunung) dan mampu menopang kabel transmisi paling berat sekalipun.</li>
+                        <li><strong>Monopole (Tiang Baja Tunggal):</strong> Berbentuk seperti tiang bendera atau pipa besi tinggi. Lebih estetis (enak dipandang) dan memakan ruang tanah yang sangat kecil (hemat lahan), sehingga sangat cocok untuk melintasi jalur pinggiran area perkotaan yang padat.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 3rem;">3. Gardu Induk (Substation)</h2>
+            <div class="card" style="margin-bottom: 2rem; flex-direction: row; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+                <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 350px; border-radius: 8px; background: linear-gradient(to bottom, #dbeafe, #f1f5f9); box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);">
+                    <rect x="0" y="170" width="400" height="30" fill="#94a3b8" />
+                    <path d="M 10 170 L 10 120 M 30 170 L 30 120 M 50 170 L 50 120 M 10 140 L 50 140 M 10 155 L 50 155" stroke="#cbd5e1" stroke-width="2" />
+                    <rect x="150" y="100" width="100" height="70" fill="#64748b" rx="4" />
+                    <rect x="170" y="80" width="60" height="20" fill="#475569" />
+                    <rect x="175" y="50" width="10" height="30" fill="#94a3b8" rx="2" />
+                    <rect x="215" y="50" width="10" height="30" fill="#94a3b8" rx="2" />
+                    <path d="M 170 60 L 190 60 M 170 70 L 190 70 M 210 60 L 230 60 M 210 70 L 230 70" stroke="#cbd5e1" stroke-width="3" />
+                    <rect x="140" y="110" width="10" height="50" fill="#475569" rx="2" />
+                    <rect x="250" y="110" width="10" height="50" fill="#475569" rx="2" />
+                    <rect x="290" y="120" width="80" height="50" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+                    <rect x="310" y="130" width="20" height="20" fill="#60a5fa" />
+                    <rect x="340" y="130" width="20" height="20" fill="#60a5fa" />
+                    <path d="M 0 20 L 180 50 M 0 30 L 220 50" fill="none" stroke="#1e293b" stroke-width="2" opacity="0.6" />
+                </svg>
+                <div style="flex: 1; min-width: 300px;">
+                    <p>Setelah menempuh jarak ratusan kilometer, listrik bertegangan tinggi (500 kV atau 150 kV) akan masuk ke stasiun khusus yang disebut <strong>Gardu Induk (GI)</strong>. Di sinilah tegangan ekstrem diturunkan (Step-Down) secara bertahap menggunakan transformator daya berkapasitas masif menjadi <strong>20 kV</strong> (Tegangan Menengah). Tegangan 20 kV inilah yang sudah dianggap aman dan standar untuk diedarkan di tiang-tiang pinggir jalan perkotaan. GI juga bertugas sebagai pusat "saklar" perlindungan jaringan kota; di dalamnya terdapat pemutus sirkuit raksasa (Circuit Breaker) yang akan memutus aliran listrik dengan sangat cepat jika terdeteksi adanya gangguan (misal petir besar atau korslet) agar tidak merusak alat elektronik pelanggan di bawahnya.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">4. Instalasi Tenaga Listrik Distribusi</h2>
+            <p style="margin-bottom: 1.5rem;">Distribusi adalah fase terakhir dari perjalanan listrik, yaitu proses pembagian arus secara mendetail dari Gardu Induk pinggir kota hingga masuk ke saklar lampu di dalam kamar Anda.</p>
+            <div class="grid-content">
+                <div class="card">
+                    <h3>a. SUTM & SKTM (Jaringan Tegangan Menengah 20 kV)</h3>
+                    <p>Fase ini disebut Jaringan Distribusi Primer. Tugas utamanya membawa pasokan 20.000 Volt menyusuri jalanan utama kota menuju permukiman atau sentra bisnis. Terdapat dua metode fisik penyalurannya:</p>
+                    <ul style="margin-top:0.5rem; margin-left: 1.2rem; font-size: 0.95rem;">
+                        <li><strong>SUTM (Saluran Udara):</strong> Listrik dikirim via tiang beton tinggi. Biaya pembuatannya jauh lebih murah dan petugas mudah mencari titik kerusakan. <strong>Kelemahannya:</strong> Rentan terhadap gangguan fisik lingkungan seperti tertimpa dahan pohon, sambaran petir langsung, kecelakaan tiang tertabrak truk, atau layang-layang. Kabel SUTM biasanya menggunakan jenis AAAC.</li>
+                        <li><strong>SKTM (Saluran Kabel Bawah Tanah):</strong> Kabel dipendam di kedalaman tanah dalam parit/pipa khusus. <strong>Keuntungannya:</strong> Keandalan luar biasa! Tidak terpengaruh cuaca hujan/petir/badai, dan menjaga estetika keindahan lanskap kota modern (tanpa kabel semrawut di atas). <strong>Kelemahannya:</strong> Biaya konstruksi sangat mahal (harus menggali aspal) dan jika terjadi kerusakan pelapukan kabel, perbaikannya memakan waktu berhari-hari.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <svg class="card-img" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="background: linear-gradient(to bottom, #e0f2fe, #f8fafc);">
+                        <rect x="0" y="190" width="400" height="10" fill="#22c55e" />
+                        <rect x="160" y="40" width="15" height="150" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1" />
+                        <rect x="225" y="40" width="15" height="150" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1" />
+                        <rect x="140" y="60" width="120" height="8" fill="#64748b" />
+                        <rect x="150" y="120" width="100" height="10" fill="#64748b" />
+                        <rect x="175" y="80" width="50" height="40" fill="#475569" rx="4" />
+                        <path d="M 185 70 L 185 80 M 215 70 L 215 80" stroke="#94a3b8" stroke-width="6" stroke-dasharray="2,1" />
+                        <path d="M 0 50 L 160 55 M 400 50 L 240 55" fill="none" stroke="#1e293b" stroke-width="2" />
+                        <circle cx="167" cy="55" r="4" fill="#ef4444" />
+                        <circle cx="232" cy="55" r="4" fill="#ef4444" />
+                        <path d="M 0 150 Q 80 160 160 140 M 400 150 Q 320 160 240 140" fill="none" stroke="#1e293b" stroke-width="3" />
+                    </svg>
+                    <h3>b. Gardu Distribusi & Trafo (Penurun ke 220 Volt)</h3>
+                    <p>Karena perangkat elektronik di rumah (Kulkas, TV, Charger HP) dirancang untuk beroperasi pada daya 220 Volt, maka tegangan 20 kV dari SUTM harus diturunkan lagi. Di titik-titik kumpul setiap kompleks perumahan, dipasanglah <strong>Gardu Distribusi</strong>. Di dalamnya bersemayam <strong>Trafo Distribusi</strong>, sebuah tabung besi padat pengubah daya yang bekerja berdasarkan prinsip elektromagnetik untuk mereduksi level 20 kV secara drastis menjadi hanya 220 V (Fase Tunggal untuk mayoritas rumah) atau 380 V (Fase Tiga untuk bengkel/pabrik kecil).</p>
+                    <div class="real-world">Kotak abu-abu berukuran sebesar kulkas yang diletakkan menggantung di antara dua tiang beton kembar (Gardu Portal/Tiang) yang bisa Anda temui di dekat pintu masuk kompleks perumahan Anda.</div>
+                </div>
+                <div class="card">
+                    <h3>c. SUTR & SKTR (Jaringan Tegangan Rendah 220 V)</h3>
+                    <p>Setelah keluar dari trafo, listrik sudah sangat "jinak" dan diklasifikasikan sebagai Jaringan Distribusi Sekunder:</p>
+                    <ul style="margin-top:0.5rem; margin-left: 1.2rem; font-size: 0.95rem;">
+                        <li><strong>SUTR (Saluran Udara):</strong> Jaringan ini menarik listrik dari tiang ke tiang, menyusuri gang-gang, hingga di-<em>tap</em> (dicabang) ke meteran listrik (KWH meter PLN) di dinding luar rumah-rumah pelanggan. Kabel yang dipakai sekarang biasanya berbentuk pilinan rapat berwarna hitam (Twisted Cable/TIC) karena sudah terisolasi penuh bahan PVC, sehingga cukup aman meski tidak sengaja bergesekan dengan dahan mangga rumah Anda.</li>
+                        <li><strong>SKTR (Bawah Tanah):</strong> Mirip dengan SUTR namun khusus dipendam untuk perumahan elite atau pusat kota yang memprioritaskan estetika (konsep tanpa tiang listrik).</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 2rem; background: #fff1f2; border-left-color: var(--danger);">
+                <h3 style="color: var(--danger); margin-bottom: 0.8rem;"><span style="font-size:1.2em;">⚠️</span> Keselamatan, Bahaya & Sistem Proteksi Listrik</h3>
+                <p>Meski tegangan di rumah "hanya" 220 Volt (jauh di bawah 500 kV milik SUTET), ia sangat mampu menyebabkan kefatalan, kebakaran, hingga kematian. Sifat fundamental arus listrik adalah selalu mencari jalan tercepat/terpendek menuju bumi (<em>ground</em>/tanah). Jika lapisan kabel perabotan Anda terkelupas dan tangan Anda yang lembap menyentuhnya (sementara kaki menapak lantai), maka tubuh Anda otomatis beralih fungsi menjadi "kabel" konduktor yang menghantarkan listrik tersebut ke tanah. Jantung manusia akan gagal berdetak (fibrilasi) jika dilewati arus sekecil 50 milliampere sekalipun!
+                <br><br>Untuk mencegah bencana, sistem distribusi modern dipersenjatai proteksi ganda:
+                <ul style="margin-top:0.5rem; margin-left: 1.2rem; font-size: 0.95rem;">
+                    <li><strong>Pembumian / Arde (Grounding):</strong> Anda akan melihat kabel tambahan (biasanya warna hijau-kuning) di steker alat elektronik Anda. Kabel itu terhubung langsung dengan sebuah pasak tembaga yang ditancapkan minimal sedalam dua meter ke perut bumi di meteran rumah. Jika terjadi kebocoran listrik pada bodi mesin cuci, arus berbahaya tersebut akan lebih suka mengalir ke sistem <em>grounding</em> yang perlawanannya lebih rendah dibanding melewati tubuh manusia. Ini adalah garis pertahanan terakhir nyawa Anda!</li>
+                    <li><strong>MCB (Miniature Circuit Breaker):</strong> Saklar cetek otomatis (sekring saklar) berwarna biru yang ada pada panel/meteran di dinding depan rumah Anda. MCB mengandung pelat bimetal dan magnetik yang akan otomatis memutus sambungan dalam hitungan nol koma sekian detik jika mendeteksi penggunaan daya berlebih secara fatal atau terjadinya "korsleting" (hubungan arus pendek antara fasa dan netral). Alat ini yang menjaga rumah Anda tidak mengalami kebakaran akibat kabel meleleh kepanasan.</li>
+                    <li><strong>Lightning Arrester:</strong> Di jaringan distribusi tiang SUTM, terdapat perangkat Arrester. Fungsinya menangkap energi ekstrem jutaan volt yang datang akibat sambaran petir di udara, lalu membuang seluruh energi petir tersebut langsung ditelan ke dalam tanah sedetik sebelum ia sempat merambat membakar Trafo Distribusi.</li>
+                </ul>
+                </p>
+            </div>
+        </section>
+
+        <!-- STUDI KASUS SECTION -->
+        <section id="studi-kasus">
+            <h2 class="section-title">Studi Kasus & Fenomena Menarik</h2>
+            <p style="margin-bottom: 2rem;">Mari kita terapkan ilmu kelistrikan yang sudah dipelajari untuk membedah dua fenomena nyata yang sering terjadi di sekitar kita!</p>
+            
+            <div class="grid-content">
+                <!-- Kasus 1 -->
+                <div class="card">
+                    <svg class="card-img" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="background: linear-gradient(to bottom, #87ceeb, #f0f8ff);">
+                        <!-- Cables -->
+                        <path d="M 0 100 Q 200 120 400 100" fill="none" stroke="#475569" stroke-width="4" />
+                        <path d="M 0 150 Q 200 170 400 150" fill="none" stroke="#475569" stroke-width="4" />
+                        <!-- Bird -->
+                        <g transform="translate(180, 85)">
+                            <!-- Legs -->
+                            <path d="M 15 25 L 15 35 M 25 25 L 25 35" stroke="#1e293b" stroke-width="2" />
+                            <!-- Body & Head -->
+                            <ellipse cx="20" cy="15" rx="15" ry="12" fill="#3b82f6" />
+                            <circle cx="32" cy="8" r="7" fill="#3b82f6" />
+                            <path d="M 37 8 L 45 10 L 37 12 Z" fill="#f59e0b" />
+                            <circle cx="34" cy="6" r="1.5" fill="#1e293b" />
+                            <!-- Wing -->
+                            <path d="M 10 10 Q 20 25 25 10 Z" fill="#1d4ed8" />
+                        </g>
+                    </svg>
+                    <h3 style="color: #0f172a;">Kasus 1: Kenapa Burung Tidak Tersetrum di SUTET?</h3>
+                    <p style="margin-bottom: 1rem;">Seringkali kita melihat burung bertengger santai di kabel listrik bertegangan puluhan ribu volt. Padahal, manusia yang menyentuhnya bisa berakibat fatal. Apakah burung kebal terhadap listrik?</p>
+                    
+                    <button class="btn btn-outline" onclick="togglePembahasan('bahas-1')">Lihat Pembahasan Sains</button>
+                    
+                    <div id="bahas-1" style="display: none; margin-top: 1rem; padding: 1rem; background: #e0f2fe; border-left: 4px solid #3b82f6; border-radius: 4px; font-size: 0.95rem;">
+                        <strong>Jawaban & Prinsip Fisika:</strong><br><br>
+                        Burung sama sekali tidak kebal listrik. Syarat utama arus listrik bisa mengalir (dan menyetrum) adalah adanya <strong>Beda Potensial (Tegangan)</strong> antara dua titik persentuhan. 
+                        <br><br>Saat burung bertengger, kedua kakinya menyentuh <strong>satu jalur kabel fasa yang sama</strong>. Karena kaki kiri dan kaki kanannya berada pada nilai tegangan yang sama (misal sama-sama 20 kV), maka beda potensial di tubuh burung adalah <strong>Nol</strong>. Arus listrik jauh lebih suka mengalir terus di dalam tembaga kabel (yang hambatannya nyaris nol) daripada harus bersusah payah melewati tubuh burung.
+                        <br><br><strong>Kapan burung bisa mati tersetrum?</strong> Jika burung pelikan bersayap lebar merentangkan sayap hingga menyentuh dua kabel yang berbeda secara bersamaan, atau satu kakinya di kabel dan kakinya yang lain menyentuh tiang besi (ground), maka akan tercipta jalan beda potensial yang besar, dan burung tersebut akan langsung hangus tersetrum!
+                    </div>
+                </div>
+
+                <!-- Kasus 2 -->
+                <div class="card">
+                    <svg class="card-img" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="background: linear-gradient(to bottom, #d8b4e2, #f3e8ff);">
+                        <!-- Pole & Cables -->
+                        <rect x="50" y="40" width="10" height="160" fill="#94a3b8" />
+                        <rect x="30" y="60" width="50" height="8" fill="#64748b" />
+                        <path d="M 0 50 L 50 55 M 400 50 L 60 55" fill="none" stroke="#1e293b" stroke-width="2" />
+                        <!-- Kite & String -->
+                        <g transform="translate(180, 50) rotate(-20)">
+                            <!-- String tangling down -->
+                            <path d="M 0 40 Q -50 100 -100 150" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,2" />
+                            <!-- Spark -->
+                            <path d="M -90 140 L -70 145 L -85 155 L -65 160" fill="none" stroke="#eab308" stroke-width="3" />
+                            <!-- Kite body -->
+                            <polygon points="0,0 20,20 0,60 -20,20" fill="#ef4444" />
+                            <line x1="0" y1="0" x2="0" y2="60" stroke="#fca5a5" stroke-width="2" />
+                            <line x1="-20" y1="20" x2="20" y2="20" stroke="#fca5a5" stroke-width="2" />
+                        </g>
+                    </svg>
+                    <h3 style="color: #0f172a;">Kasus 2: Tragedi Layang-layang di Jaringan 20 kV</h3>
+                    <p style="margin-bottom: 1rem;">Di musim kemarau, sering terjadi pemadaman listrik satu kecamatan secara tiba-tiba yang ternyata disebabkan oleh satu buah layang-layang yang tersangkut di tiang SUTM 20 kV. Mengapa benang kecil bisa menyebabkan listrik padam total?</p>
+                    
+                    <button class="btn btn-outline" onclick="togglePembahasan('bahas-2')">Lihat Penjelasan Teknis</button>
+                    
+                    <div id="bahas-2" style="display: none; margin-top: 1rem; padding: 1rem; background: #fee2e2; border-left: 4px solid #ef4444; border-radius: 4px; font-size: 0.95rem;">
+                        <strong>Jawaban & Prinsip Teknis:</strong><br><br>
+                        Banyak benang layangan tajam (gelasan) dicampur dengan bubuk serbuk kaca dan terkadang menggunakan kawat/logam halus. Selain itu, benang biasa yang basah juga bisa menghantarkan listrik. 
+                        <br><br>Saat benang konduktif ini menyilang dan menempel pada dua kabel fasa SUTM telanjang (tanpa kulit pelindung), atau menghubungkan kabel tersebut dengan tiang beton (ground), terjadilah <strong>Korsleting (Hubungan Arus Pendek)</strong>.
+                        <br><br>Korsleting menyebabkan terjadinya lonjakan arus yang luar biasa masif secara instan. Sistem proteksi pintar (Relay) di Gardu Induk akan segera mendeteksi anomali bahaya ini. Untuk mencegah agar trafo tidak meledak atau kabel tidak putus terbakar, saklar raksasa (*Circuit Breaker*) di Gardu Induk akan otomatis anjlok (*Trip*), sehingga memutus pasokan listrik ke ribuan rumah di daerah tersebut seketika. Itulah alasan layangan dilarang keras di dekat jaringan PLN!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMULASI SECTION -->
+        <section id="simulasi">
+            <h2 class="section-title">Simulasi: Rangkai Jalur Listrikmu!</h2>
+            <p>Tarik (drag) dan letakkan (drop) komponen di bawah ini ke kotak yang tepat secara berurutan agar listrik dari Pembangkit bisa sampai ke Rumah!</p>
+            
+            <div id="game-container">
+                <h3 style="margin-bottom: 1rem; color: var(--primary-dark)">Urutan Sistem Kelistrikan</h3>
+                <div class="dropzone-container">
+                    <div class="dropzone" id="drop-1" data-correct="pembangkit">1. Pusat Listrik</div>
+                    <div class="dropzone" id="drop-2" data-correct="transmisi">2. Tegangan Tinggi</div>
+                    <div class="dropzone" id="drop-3" data-correct="gardu">3. Penurun 20kV</div>
+                    <div class="dropzone" id="drop-4" data-correct="distribusi">4. Penurun 220V</div>
+                    <div class="dropzone" id="drop-5" data-correct="rumah">5. Pelanggan</div>
+                </div>
+                <div class="game-message" id="game-message"></div>
+            </div>
+
+            <div class="drag-items">
+                <div class="draggable" draggable="true" id="drag-distribusi" data-id="distribusi">Trafo Distribusi / SUTM</div>
+                <div class="draggable" draggable="true" id="drag-rumah" data-id="rumah">Rumah / SUTR</div>
+                <div class="draggable" draggable="true" id="drag-transmisi" data-id="transmisi">Tower Transmisi (SUTET)</div>
+                <div class="draggable" draggable="true" id="drag-pembangkit" data-id="pembangkit">Pembangkit Listrik</div>
+                <div class="draggable" draggable="true" id="drag-gardu" data-id="gardu">Gardu Induk</div>
+            </div>
+            
+            <button class="btn" style="margin-top: 2rem; display:block; margin-left:auto; margin-right:auto" onclick="resetGame()">Reset Simulasi</button>
+        </section>
+
+        <!-- EVALUASI SECTION -->
+        <section id="evaluasi">
+            <h2 class="section-title">Evaluasi (Kuis 25 Soal)</h2>
+            <p>Uji pemahamanmu tentang materi transmisi dan distribusi tenaga listrik.</p>
+            
+            <div id="quiz-wrapper">
+                <!-- Soal di-generate oleh JS -->
+            </div>
+
+            <div class="quiz-controls">
+                <button class="btn" id="btn-prev" onclick="prevQuestion()" disabled>Sebelumnya</button>
+                <span id="question-counter" style="font-weight: bold; align-self: center;">1 / 25</span>
+                <button class="btn" id="btn-next" onclick="nextQuestion()">Selanjutnya</button>
+                <button class="btn" id="btn-submit" onclick="submitQuiz()" style="display: none; background: var(--success);">Lihat Hasil & Pembahasan</button>
+            </div>
+
+            <div id="score-container">
+                Skor Akhir Anda: <span id="final-score">0</span> / 100
+                <br>
+                <button class="btn" style="margin-top: 1rem;" onclick="location.reload()">Ulangi Kuis</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Modul Interaktif Listrik. Dibuat untuk tujuan pendidikan.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- GAME LOGIC ---
+        const draggables = document.querySelectorAll('.draggable');
+        const dropzones = document.querySelectorAll('.dropzone');
+        const gameMessage = document.getElementById('game-message');
+        
+        let correctPlacements = 0;
+
+        draggables.forEach(draggable => {
+            draggable.addEventListener('dragstart', () => {
+                draggable.classList.add('dragging');
+            });
+
+            draggable.addEventListener('dragend', () => {
+                draggable.classList.remove('dragging');
+            });
+            
+            // Support for touch devices (Native JS)
+            draggable.addEventListener('touchstart', (e) => {
+                draggable.classList.add('dragging');
+                draggable.style.opacity = '0.7';
+            }, {passive: false});
+
+            draggable.addEventListener('touchmove', (e) => {
+                e.preventDefault(); // Mencegah layar ikut scroll
+                const touch = e.targetTouches[0];
+                draggable.style.position = 'fixed';
+                draggable.style.left = touch.clientX - (draggable.offsetWidth / 2) + 'px';
+                draggable.style.top = touch.clientY - (draggable.offsetHeight / 2) + 'px';
+                draggable.style.zIndex = '1000';
+            }, {passive: false});
+
+            draggable.addEventListener('touchend', (e) => {
+                draggable.classList.remove('dragging');
+                draggable.style.opacity = '1';
+                draggable.style.position = '';
+                draggable.style.left = '';
+                draggable.style.top = '';
+                draggable.style.zIndex = '';
+                
+                // Cari elemen yang ada di bawah jari saat dilepas
+                const touch = e.changedTouches[0];
+                const elementBelow = document.elementFromPoint(touch.clientX, touch.clientY);
+                
+                if (elementBelow && elementBelow.classList.contains('dropzone')) {
+                    handleDrop(elementBelow, draggable);
+                }
+            });
+        });
+
+        function handleDrop(zone, draggedItem) {
+            if(!draggedItem) return;
+
+            // Cek jika dropzone sudah terisi (lebih dari sekadar text)
+            if (zone.children.length > 0) return;
+
+            const expected = zone.getAttribute('data-correct');
+            const dropped = draggedItem.getAttribute('data-id');
+
+            if(expected === dropped) {
+                zone.innerText = ''; // Clear the text
+                zone.appendChild(draggedItem);
+                draggedItem.setAttribute('draggable', 'false');
+                draggedItem.style.cursor = 'default';
+                draggedItem.style.width = '100%';
+                draggedItem.style.height = '100%';
+                draggedItem.style.margin = '0';
+                draggedItem.style.display = 'flex';
+                draggedItem.style.alignItems = 'center';
+                draggedItem.style.justifyContent = 'center';
+                draggedItem.style.textAlign = 'center';
+                draggedItem.style.fontSize = '0.7rem';
+                draggedItem.style.position = 'relative'; // reset jika sebelumnya touch
+                zone.style.borderColor = 'var(--success)';
+                
+                correctPlacements++;
+                gameMessage.style.color = 'var(--success)';
+                gameMessage.innerText = "Tepat sekali!";
+                
+                if(correctPlacements === 5) {
+                    gameMessage.innerText = "🎉 SELAMAT! Aliran listrik berhasil terhubung sampai ke rumah! 💡";
+                    document.getElementById('game-container').style.background = '#dcfce7';
+                }
+            } else {
+                gameMessage.style.color = 'var(--danger)';
+                gameMessage.innerText = "Salah urutan! Coba ingat-ingat lagi materinya.";
+            }
+        }
+
+        dropzones.forEach(zone => {
+            zone.addEventListener('dragover', e => {
+                e.preventDefault(); // allow drop
+                zone.style.background = '#bae6fd';
+            });
+
+            zone.addEventListener('dragleave', () => {
+                zone.style.background = 'rgba(255, 255, 255, 0.8)';
+            });
+
+            zone.addEventListener('drop', e => {
+                e.preventDefault();
+                zone.style.background = 'rgba(255, 255, 255, 0.8)';
+                const draggedItem = document.querySelector('.dragging');
+                handleDrop(zone, draggedItem);
+            });
+        });
+
+        function resetGame() {
+            location.reload(); // Simple and clean reset
+        }
+
+
+        // --- QUIZ LOGIC ---
+        const quizData = [
+            {
+                q: "Apa fungsi utama saluran transmisi listrik?",
+                options: ["Menurunkan tegangan", "Menyalurkan energi dari pembangkit ke gardu induk", "Membagikan listrik ke rumah-rumah", "Menghasilkan energi listrik"],
+                a: 1,
+                explanation: "Saluran transmisi berfungsi menyalurkan energi listrik dalam jarak jauh dari pusat pembangkit ke gardu induk."
+            },
+            {
+                q: "Mengapa tegangan pada saluran transmisi dinaikkan menjadi sangat tinggi (ekstra tinggi)?",
+                options: ["Agar kabel tidak putus", "Memperbesar arus listrik", "Mengurangi rugi-rugi daya (losses) selama perjalanan", "Agar tidak tersambar petir"],
+                a: 2,
+                explanation: "Dengan tegangan tinggi, arus menjadi lebih kecil untuk daya yang sama, sehingga rugi daya (I²R) pada kabel berkurang drastis."
+            },
+            {
+                q: "Apa kepanjangan dari konduktor tipe ACSR?",
+                options: ["All Copper Steel Reinforced", "Aluminum Conductor Steel Reinforced", "Alloy Conductor System Reinforced", "Aluminum Cable Standard Reinforced"],
+                a: 1,
+                explanation: "ACSR (Aluminum Conductor Steel Reinforced) adalah kabel paduan aluminium dengan inti baja yang kuat."
+            },
+            {
+                q: "Mengapa ACSR paling sering digunakan untuk jaringan transmisi SUTET?",
+                options: ["Sangat lentur", "Harganya paling murah", "Kombinasi ringan (aluminium) dan sangat kuat tarikannya (baja)", "Bebas karat"],
+                a: 2,
+                explanation: "Inti baja memberikan kekuatan tarik untuk rentang antar tower yang jauh, dan aluminium berfungsi sebagai penghantar yang ringan dan baik."
+            },
+            {
+                q: "Konduktor yang seluruhnya terbuat dari paduan (alloy) aluminium disebut...",
+                options: ["AAC", "AAAC", "ACSR", "ACAR"],
+                a: 1,
+                explanation: "AAAC (All Aluminum Alloy Conductor) terbuat seluruhnya dari campuran (alloy) aluminium untuk meningkatkan kekuatan."
+            },
+            {
+                q: "Fungsi isolator pada tower transmisi adalah...",
+                options: ["Mencegah agar kabel tidak bergoyang", "Menyerap petir", "Mencegah arus bocor dari konduktor ke badan tower baja", "Menaikkan tegangan kabel"],
+                a: 2,
+                explanation: "Isolator (bahan non-konduktor seperti kaca/porselen) menjaga agar listrik tidak mengalir dari kabel ke badan tower yang terbuat dari besi/baja."
+            },
+            {
+                q: "Bahan yang umum digunakan sebagai isolator transmisi adalah...",
+                options: ["Tembaga dan Besi", "Porselen dan Kaca", "Aluminium dan Baja", "Karet ban bekas"],
+                a: 1,
+                explanation: "Porselen, kaca, dan polimer komposit adalah bahan isolator yang sangat baik menahan tegangan tinggi."
+            },
+            {
+                q: "SUTM merupakan singkatan dari...",
+                options: ["Saluran Udara Tegangan Menengah", "Saluran Utama Tegangan Menengah", "Sistem Utama Tegangan Menengah", "Sentral Udara Tegangan Menengah"],
+                a: 0,
+                explanation: "SUTM = Saluran Udara Tegangan Menengah (biasanya beroperasi pada tegangan 20 kV di Indonesia)."
+            },
+            {
+                q: "Dimana biasanya kita menemukan SKTM (Saluran Kabel Tegangan Menengah)?",
+                options: ["Menggantung di tower tinggi", "Di atas atap rumah", "Ditanam di bawah tanah pada daerah perkotaan", "Hanya di area pembangkit"],
+                a: 2,
+                explanation: "SKTM menggunakan kabel tanah (underground), banyak digunakan di perkotaan untuk estetika dan keandalan dari gangguan cuaca/pohon."
+            },
+            {
+                q: "Apa fungsi dari Gardu Distribusi?",
+                options: ["Membangkitkan listrik 20kV", "Menurunkan tegangan dari menengah (20kV) ke rendah (220V/380V)", "Menaikkan tegangan ke 500kV", "Menyimpan listrik dalam baterai besar"],
+                a: 1,
+                explanation: "Gardu distribusi berisi trafo yang menurunkan tegangan distribusi primer (20kV) menjadi tegangan sekunder (220V/380V) yang aman digunakan pelanggan."
+            },
+            {
+                q: "Komponen utama di dalam Gardu Distribusi yang bertugas mengubah nilai tegangan adalah...",
+                options: ["Konduktor ACSR", "Isolator", "Transformator (Trafo) Distribusi", "Tiang Monopole"],
+                a: 2,
+                explanation: "Trafo (Transformator) adalah alat elektromagnetik statis yang memindahkan energi listrik dan mengubah level tegangannya."
+            },
+            {
+                q: "Tegangan listrik yang masuk ke rumah warga (pelanggan umum) di Indonesia umumnya sebesar...",
+                options: ["20 kV", "500 kV", "220 Volt", "12 Volt"],
+                a: 2,
+                explanation: "PLN menyalurkan tegangan rendah fase tunggal sebesar 220 Volt ke rumah-rumah warga."
+            },
+            {
+                q: "Jaringan kabel yang menghubungkan dari tiang distribusi terakhir ke meteran rumah pelanggan disebut...",
+                options: ["SUTET", "SUTM", "SUTR / Sambungan Rumah", "SKTM"],
+                a: 2,
+                explanation: "SUTR (Saluran Udara Tegangan Rendah) menyalurkan listrik 220V dari tiang ke rumah-rumah."
+            },
+            {
+                q: "Apa kelemahan utama dari penggunaan saluran udara (overhead lines) dibanding saluran kabel bawah tanah?",
+                options: ["Harganya jauh lebih mahal", "Rentan terhadap gangguan luar seperti pohon tumbang dan petir", "Sulit mendeteksi kerusakan", "Tidak bisa membawa arus besar"],
+                a: 1,
+                explanation: "Saluran udara (SUTM/SUTR/SUTET) terpapar lingkungan sehingga sangat rentan terhadap petir, pohon tumbang, atau layang-layang."
+            },
+            {
+                q: "Konduktor AAC singkatan dari...",
+                options: ["All Aluminum Conductor", "Alloy Aluminum Cable", "Active Aluminum Conductor", "Alternating Aluminum Current"],
+                a: 0,
+                explanation: "AAC (All Aluminum Conductor) adalah kawat yang hanya terdiri dari helaian aluminium."
+            },
+            {
+                q: "Kombinasi aluminium murni dan alloy aluminium dikenal dengan jenis konduktor...",
+                options: ["AAC", "AAAC", "ACSR", "ACAR"],
+                a: 3,
+                explanation: "ACAR (Aluminum Conductor Alloy Reinforced) memadukan aluminium murni (untuk konduktivitas) dan alloy (untuk kekuatan)."
+            },
+            {
+                q: "Trafo tiang (pole mounted transformer) biasanya digunakan pada...",
+                options: ["Sistem pembangkitan listrik", "Sistem transmisi 500 kV", "Sistem distribusi untuk daerah perumahan", "Dalam panel hubung bagi rumah"],
+                a: 2,
+                explanation: "Trafo tiang sangat umum digunakan pada jaringan distribusi (SUTM) untuk menyuplai kelompok perumahan/daerah komersial kecil."
+            },
+            {
+                q: "Jika Anda melihat menara/tower baja yang sangat tinggi menjulang membelah perbukitan, instalasi tersebut termasuk bagian dari...",
+                options: ["Infrastruktur tiang penyangga transmisi", "Infrastruktur distribusi tegangan rendah", "Pembangkit listrik tenaga angin", "Gardu distribusi"],
+                a: 0,
+                explanation: "Menara baja (lattice tower) adalah infrastruktur penyangga utama untuk saluran transmisi SUTET tegangan ekstra tinggi."
+            },
+            {
+                q: "Urutan penyaluran energi listrik yang benar adalah...",
+                options: ["Pembangkit - Distribusi - Transmisi - Rumah", "Pembangkit - Transmisi - Distribusi - Rumah", "Transmisi - Pembangkit - Distribusi - Rumah", "Pembangkit - Rumah - Transmisi - Distribusi"],
+                a: 1,
+                explanation: "Urutannya: Pembangkit Listrik (dihasilkan) -> Transmisi (dikirim jarak jauh) -> Gardu Induk -> Distribusi (dibagikan ke wilayah) -> Pelanggan/Rumah."
+            },
+            {
+                q: "Kabel pilin (twisted cable) berwarna hitam yang melintang antar tiang beton di pinggir jalan permukiman umumnya adalah...",
+                options: ["Kabel SUTET", "Kabel Fiber Optik", "Kabel SUTR", "Kabel SKTM"],
+                a: 2,
+                explanation: "Kabel twisted (TIC - Twisted Insulated Cable) biasa digunakan untuk SUTR (tegangan rendah) karena sudah berisolasi dan tahan cuaca."
+            },
+            {
+                q: "Mengapa sistem transmisi menggunakan bahan dasar aluminium untuk konduktornya, bukan tembaga?",
+                options: ["Tembaga tidak bisa mengalirkan listrik", "Aluminium lebih berat dari tembaga", "Aluminium lebih ringan dan lebih murah dengan konduktivitas yang memadai", "Tembaga mudah berkarat"],
+                a: 2,
+                explanation: "Meski tembaga adalah penghantar yang lebih baik, ia terlalu berat dan mahal. Aluminium lebih ringan sehingga mengurangi beban mekanis pada tower."
+            },
+            {
+                q: "Gardu Trafo / Distribusi berfungsi sebagai perantara antara...",
+                options: ["Pembangkit dan Transmisi", "Transmisi SUTET dan SUTT", "Jaringan Distribusi Menengah (JTM) dan Jaringan Distribusi Rendah (JTR)", "Pelanggan dan PLN"],
+                a: 2,
+                explanation: "Gardu Trafo (Distribusi) menghubungkan JTM/SUTM (20kV) dan JTR/SUTR (220V)."
+            },
+            {
+                q: "Komponen yang dipasang pada ujung isolator untuk memegang kabel konduktor agar tidak terlepas adalah bagian dari perangkat keras (hardware)...",
+                options: ["Transmisi", "Clamp (Suspension / Tension)", "Trafo", "Tower"],
+                a: 1,
+                explanation: "Clamp (suspension/tension clamp) digunakan untuk menjepit konduktor pada ujung isolator agar terpegang erat."
+            },
+            {
+                q: "Berikut ini adalah keuntungan dari penggunaan SKTM dibandingkan SUTM, kecuali...",
+                options: ["Lebih rapi dan estetik", "Tidak mengganggu tata kota", "Aman dari sambaran petir langsung", "Biaya pemasangan lebih murah"],
+                a: 3,
+                explanation: "Kekurangan utama kabel tanah (SKTM) adalah biaya pemasangan (galian tanah, perpipaan) yang jauh lebih mahal dibanding menarik kabel udara (SUTM)."
+            },
+            {
+                q: "Siapakah konsumen akhir dari sistem SUTR dan SKTR?",
+                options: ["Pabrik Peleburan Baja (Industri Besar)", "Gardu Induk Tegangan Ekstra Tinggi", "Rumah tangga dan usaha kecil", "Pusat Pembangkit Listrik"],
+                a: 2,
+                explanation: "Rumah tangga dan UKM adalah pelanggan tegangan rendah (220V/380V) yang dilayani oleh SUTR/SKTR."
+            }
+        ];
+
+        const quizWrapper = document.getElementById('quiz-wrapper');
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let quizSubmitted = false;
+
+        // Render quiz
+        quizData.forEach((q, index) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = `quiz-container ${index === 0 ? 'active' : ''}`;
+            qDiv.id = `q-${index}`;
+
+            const html = `
+                <div class="question-card">
+                    <h3>Soal ${index + 1} dari 25</h3>
+                    <p style="font-size: 1.1rem; margin-top: 1rem;">${q.q}</p>
+                    <div class="options">
+                        ${q.options.map((opt, i) => `
+                            <div class="option" onclick="selectOption(${index}, ${i})" id="opt-${index}-${i}">
+                                ${String.fromCharCode(65 + i)}. ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="explanation" id="exp-${index}">
+                        <strong>Pembahasan:</strong> ${q.explanation}
+                    </div>
+                </div>
+            `;
+            qDiv.innerHTML = html;
+            quizWrapper.appendChild(qDiv);
+        });
+
+        function selectOption(qIndex, optIndex) {
+            if (quizSubmitted) return; // Prevent change after submit
+
+            // Remove selected class from all options in this question
+            const options = document.querySelectorAll(`#q-${qIndex} .option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            // Add selected class to clicked option
+            document.getElementById(`opt-${qIndex}-${optIndex}`).classList.add('selected');
+            userAnswers[qIndex] = optIndex;
+
+            checkAnswersFilled();
+        }
+
+        function checkAnswersFilled() {
+            // Unhide submit button on last question
+            if (currentQuestion === quizData.length - 1) {
+                document.getElementById('btn-submit').style.display = 'block';
+                document.getElementById('btn-next').style.display = 'none';
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                document.getElementById(`q-${currentQuestion}`).classList.remove('active');
+                currentQuestion++;
+                document.getElementById(`q-${currentQuestion}`).classList.add('active');
+                updateControls();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                document.getElementById(`q-${currentQuestion}`).classList.remove('active');
+                currentQuestion--;
+                document.getElementById(`q-${currentQuestion}`).classList.add('active');
+                updateControls();
+            }
+        }
+
+        function updateControls() {
+            document.getElementById('question-counter').innerText = `${currentQuestion + 1} / 25`;
+            document.getElementById('btn-prev').disabled = currentQuestion === 0;
+            
+            if (currentQuestion === quizData.length - 1) {
+                document.getElementById('btn-next').style.display = 'none';
+                document.getElementById('btn-submit').style.display = 'block';
+            } else {
+                document.getElementById('btn-next').style.display = 'block';
+                document.getElementById('btn-submit').style.display = 'none';
+            }
+        }
+
+        function submitQuiz() {
+            // Calculate Score
+            score = 0;
+            quizSubmitted = true;
+            let answered = 0;
+
+            quizData.forEach((q, index) => {
+                const ans = userAnswers[index];
+                if (ans !== null) answered++;
+                
+                // Highlight correct and wrong answers
+                const correctOpt = document.getElementById(`opt-${index}-${q.a}`);
+                correctOpt.classList.add('correct');
+
+                if (ans === q.a) {
+                    score += 4; // 25 * 4 = 100
+                } else if (ans !== null) {
+                    const wrongOpt = document.getElementById(`opt-${index}-${ans}`);
+                    wrongOpt.classList.add('wrong');
+                }
+
+                // Show explanations
+                document.getElementById(`exp-${index}`).classList.add('show');
+            });
+
+            if (answered < quizData.length) {
+                if(!confirm(`Anda baru menjawab ${answered} dari 25 soal. Yakin ingin mengumpulkan dan melihat hasil?`)) {
+                    quizSubmitted = false;
+                    quizData.forEach((q, index) => {
+                        document.getElementById(`opt-${index}-${q.a}`).classList.remove('correct');
+                        if (userAnswers[index] !== null && userAnswers[index] !== q.a) {
+                            document.getElementById(`opt-${index}-${userAnswers[index]}`).classList.remove('wrong');
+                        }
+                        document.getElementById(`exp-${index}`).classList.remove('show');
+                    });
+                    return;
+                }
+            }
+
+            // Show all questions as long scroll for review
+            document.querySelectorAll('.quiz-container').forEach(el => el.classList.add('active'));
+            document.querySelector('.quiz-controls').style.display = 'none';
+            
+            const scoreContainer = document.getElementById('score-container');
+            scoreContainer.style.display = 'block';
+            document.getElementById('final-score').innerText = score;
+            
+            if(score >= 80) scoreContainer.style.color = 'var(--success)';
+            else if (score >= 60) scoreContainer.style.color = 'var(--secondary)';
+            else scoreContainer.style.color = 'var(--danger)';
+
+            // Scroll to score
+            scoreContainer.scrollIntoView({behavior: "smooth"});
+        }
+
+        // Toggle function for Studi Kasus
+        function togglePembahasan(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "none") {
+                el.style.display = "block";
+            } else {
+                el.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
