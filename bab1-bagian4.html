@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Tenaga Listrik 3 Fasa</title>
+    <meta name="description"
+        content="Media Pembelajaran Interaktif Penerapan Instalasi Tenaga Listrik 3 Fasa - Pembangkit, Transmisi, dan Distribusi">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Premium Dark Theme Colors */
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --secondary: #8b5cf6;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border-light: rgba(255, 255, 255, 0.1);
+
+            --nav-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            padding-bottom: var(--nav-height);
+            /* For mobile nav */
+        }
+
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-light);
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .section-view {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .section-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Top Header */
+        header {
+            padding: 1.5rem 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        /* Navigation (Mobile Bottom, Desktop Sidebar/Top) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            padding: 0 0.5rem;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 25%;
+            height: 100%;
+            border-radius: 12px;
+            margin: 0 4px;
+        }
+
+        .nav-item i {
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item.active i {
+            transform: translateY(-4px) scale(1.2);
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* Accordion (Materi) */
+        .accordion-item {
+            margin-bottom: 1rem;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            transition: transform 0.2s;
+        }
+
+        .accordion-header {
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .accordion-header i {
+            transition: transform 0.3s;
+        }
+
+        .accordion-header.active i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .accordion-content.active {
+            max-height: 10000px;
+            transition: max-height 0.8s ease-in-out;
+        }
+
+        .content-inner {
+            padding: 1.25rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .card-real-life {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        /* Simulation Section */
+        .sim-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sim-panel {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+        }
+
+        .sim-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .sim-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            padding: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .sim-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .sim-option.selected {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.2);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .sim-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .sim-result.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid var(--accent);
+            color: #34d399;
+        }
+
+        .sim-result.fail {
+            display: block;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--danger);
+            color: #f87171;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .question-number {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+        }
+
+        .option.selected {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--primary);
+        }
+
+        .option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--accent);
+        }
+
+        .option.wrong {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--danger);
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .quiz-nav button {
+            width: 48%;
+        }
+
+        .score-board {
+            text-align: center;
+            display: none;
+            padding: 2rem 1rem;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 8px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem auto;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Desktop-specific elements */
+        .desktop-brand {
+            display: none;
+        }
+
+        /* Desktop Adjustments */
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 0;
+            }
+
+            .desktop-brand {
+                display: block;
+                padding: 0 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .desktop-brand h2 {
+                font-size: 1.6rem;
+                line-height: 1.2;
+                margin-bottom: 0.5rem;
+            }
+
+            .desktop-brand p {
+                font-size: 0.85rem;
+                line-height: 1.4;
+                color: var(--text-muted);
+                margin-bottom: 0;
+            }
+
+            .bottom-nav {
+                top: 0;
+                height: 100%;
+                width: 280px;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 3rem;
+                background: rgba(30, 41, 59, 0.95);
+                border-right: 1px solid var(--border-light);
+            }
+
+            .nav-item {
+                width: 90%;
+                height: 55px;
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 0 1.5rem;
+                margin-bottom: 0.5rem;
+                margin-left: auto;
+                margin-right: auto;
+                font-size: 1rem;
+            }
+
+            .nav-item i {
+                margin-bottom: 0;
+                margin-right: 1.2rem;
+                font-size: 1.2rem;
+            }
+
+            .main-content {
+                margin-left: 280px;
+                padding: 3rem;
+            }
+
+            header {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Header -->
+    <header class="glass d-md-none">
+        <h2 class="gradient-text">Listrik 3 Fasa</h2>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bottom-nav glass">
+        <div class="desktop-brand">
+            <h2 class="gradient-text"><i class="fas fa-bolt"></i> Listrik 3 Fasa</h2>
+            <p>Modul Instalasi Tenaga Listrik</p>
+        </div>
+        <a class="nav-item active" data-target="materi">
+            <i class="fas fa-book-open"></i>
+            <span>Materi</span>
+        </a>
+        <a class="nav-item" data-target="simulasi">
+            <i class="fas fa-gamepad"></i>
+            <span>Simulasi</span>
+        </a>
+        <a class="nav-item" data-target="kasus">
+            <i class="fas fa-microscope"></i>
+            <span>Kasus</span>
+        </a>
+        <a class="nav-item" data-target="latihan">
+            <i class="fas fa-pen-to-square"></i>
+            <span>Latihan</span>
+        </a>
+    </nav>
+
+    <main class="main-content">
+
+        <!-- MATERI SECTION -->
+        <section id="materi" class="container section-view active">
+            <h1 class="gradient-text"><i class="fas fa-graduation-cap"></i> Modul Materi</h1>
+            <p>Penerapan Instalasi Tenaga Listrik 3 Fasa mulai dari Pembangkitan, Transmisi, hingga Distribusi.</p>
+
+            <div class="accordion">
+                <!-- Sub Materi A -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>A. Pembangkit 3 Fasa</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <p>Pembangkit tenaga listrik adalah tempat energi listrik pertama kali dihasilkan dari
+                                berbagai sumber energi primer menjadi energi listrik 3 fasa menggunakan generator AC
+                                sinkron.</p>
+
+                            <div
+                                style="text-align:center; padding: 1.5rem; background:rgba(0,0,0,0.2); border-radius:12px; margin: 1.5rem 0; border: 1px solid var(--border-light);">
+                                <svg width="120" height="120" viewBox="0 0 100 100" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M15 90h70M25 90V40l15-15v65M40 55l15-15v50M55 70l15-15v35M75 40v50"
+                                        stroke="#3b82f6" stroke-width="4" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M75 40h10V20H75v20z" fill="#f59e0b" />
+                                    <path d="M78 12c-5 0-5-5-10-5s-5 5-10 5" stroke="#cbd5e1" stroke-width="2"
+                                        stroke-linecap="round" />
+                                    <path d="M82 5c-3 0-3-3-6-3s-3 3-6 3" stroke="#cbd5e1" stroke-width="2"
+                                        stroke-linecap="round" />
+                                    <circle cx="20" cy="20" r="10" stroke="#10b981" stroke-width="3" fill="none" />
+                                    <path d="M20 15v10M15 20h10" stroke="#10b981" stroke-width="3"
+                                        stroke-linecap="round" />
+                                </svg>
+                                <div style="color:var(--text-muted); font-size: 0.85rem; margin-top:0.5rem;">Ilustrasi
+                                    Pusat Pembangkit Listrik</div>
+                            </div>
+
+                            <h4>1. Pusat Listrik Tenaga Thermo (Panas)</h4>
+                            <div style="display:flex; flex-direction:column; gap:1.5rem; margin:1.5rem 0;">
+                                <!-- PLTU -->
+                                <div
+                                    style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #ef4444;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                        style="border-radius:8px; background:linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%); margin-bottom:1rem; max-height:250px;">
+                                        <!-- Ground -->
+                                        <rect x="0" y="170" width="400" height="30" fill="#4b5563" />
+                                        <!-- Cooling Tower -->
+                                        <path d="M 80 170 Q 110 100 95 40 L 145 40 Q 130 100 160 170 Z"
+                                            fill="#9ca3af" />
+                                        <path d="M 80 170 Q 110 100 95 40" stroke="#4b5563" stroke-width="1"
+                                            fill="none" />
+                                        <!-- Steam -->
+                                        <circle cx="120" cy="20" r="15" fill="#ffffff" opacity="0.8" />
+                                        <circle cx="100" cy="10" r="20" fill="#ffffff" opacity="0.6" />
+                                        <circle cx="140" cy="5" r="25" fill="#ffffff" opacity="0.6" />
+                                        <!-- Boiler Building -->
+                                        <rect x="180" y="60" width="80" height="110" fill="#64748b" />
+                                        <rect x="190" y="70" width="15" height="90" fill="#475569" />
+                                        <rect x="210" y="70" width="15" height="90" fill="#475569" />
+                                        <!-- Smokestack -->
+                                        <rect x="280" y="20" width="20" height="150" fill="#f87171" />
+                                        <rect x="280" y="40" width="20" height="20" fill="#ffffff" />
+                                        <rect x="280" y="80" width="20" height="20" fill="#ffffff" />
+                                        <rect x="280" y="120" width="20" height="20" fill="#ffffff" />
+                                        <!-- Smoke -->
+                                        <circle cx="290" cy="5" r="10" fill="#9ca3af" opacity="0.7" />
+                                        <circle cx="305" cy="-5" r="15" fill="#9ca3af" opacity="0.5" />
+                                        <!-- Coal conveyor -->
+                                        <path d="M 380 170 L 260 90 L 260 105 L 380 185 Z" fill="#334155" />
+                                    </svg>
+                                    <div><strong>PLTU (Uap):</strong> Menggunakan bahan bakar batu bara/minyak untuk
+                                        memanaskan air menjadi uap bertekanan tinggi yang memutar turbin.</div>
+                                </div>
+
+                                <!-- PLTG -->
+                                <div
+                                    style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #f59e0b;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                        style="border-radius:8px; background:linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%); margin-bottom:1rem; max-height:250px;">
+                                        <!-- Ground -->
+                                        <rect x="0" y="170" width="400" height="30" fill="#4b5563" />
+                                        <!-- Gas Turbine Building -->
+                                        <rect x="100" y="120" width="150" height="50" fill="#cbd5e1" />
+                                        <rect x="110" y="130" width="130" height="10" fill="#94a3b8" />
+                                        <rect x="110" y="150" width="130" height="10" fill="#94a3b8" />
+                                        <!-- Air Intake -->
+                                        <rect x="50" y="80" width="50" height="90" fill="#64748b" />
+                                        <line x1="55" y1="90" x2="95" y2="90" stroke="#334155" stroke-width="2" />
+                                        <line x1="55" y1="100" x2="95" y2="100" stroke="#334155" stroke-width="2" />
+                                        <line x1="55" y1="110" x2="95" y2="110" stroke="#334155" stroke-width="2" />
+                                        <!-- Exhaust Stack -->
+                                        <rect x="250" y="70" width="30" height="100" fill="#9ca3af" />
+                                        <rect x="245" y="60" width="40" height="10" fill="#475569" />
+                                        <!-- Gas Storage Tank -->
+                                        <circle cx="340" cy="140" r="30" fill="#e2e8f0" />
+                                        <path d="M 340 110 A 30 30 0 0 1 370 140 L 310 140 A 30 30 0 0 1 340 110 Z"
+                                            fill="#cbd5e1" />
+                                        <!-- Pipes -->
+                                        <path d="M 310 150 L 290 150 L 290 160 L 250 160" stroke="#f59e0b"
+                                            stroke-width="4" fill="none" />
+                                    </svg>
+                                    <div><strong>PLTG (Gas):</strong> Menggunakan gas alam yang dibakar, gas buangnya
+                                        bertekanan tinggi memutar turbin gas.</div>
+                                </div>
+
+                                <!-- PLTD -->
+                                <div
+                                    style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #64748b;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                        style="border-radius:8px; background:linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%); margin-bottom:1rem; max-height:250px;">
+                                        <!-- Ground -->
+                                        <rect x="0" y="170" width="400" height="30" fill="#4b5563" />
+                                        <!-- Diesel Generator Building -->
+                                        <rect x="40" y="100" width="200" height="70" fill="#cbd5e1" />
+                                        <polygon points="40,100 140,60 240,100" fill="#94a3b8" />
+                                        <!-- Doors & Vents -->
+                                        <rect x="60" y="120" width="30" height="50" fill="#475569" />
+                                        <rect x="110" y="130" width="40" height="20" fill="#64748b" />
+                                        <rect x="170" y="130" width="40" height="20" fill="#64748b" />
+                                        <!-- Multiple Small Exhausts on roof -->
+                                        <rect x="80" y="50" width="8" height="35" fill="#64748b" />
+                                        <rect x="120" y="40" width="8" height="30" fill="#64748b" />
+                                        <rect x="160" y="50" width="8" height="25" fill="#64748b" />
+                                        <rect x="200" y="70" width="8" height="20" fill="#64748b" />
+                                        <!-- Smoke -->
+                                        <circle cx="84" cy="40" r="5" fill="#9ca3af" opacity="0.6" />
+                                        <circle cx="124" cy="30" r="5" fill="#9ca3af" opacity="0.6" />
+                                        <circle cx="164" cy="40" r="5" fill="#9ca3af" opacity="0.6" />
+                                        <!-- Fuel Tanks (Marine Diesel Oil) -->
+                                        <rect x="270" y="90" width="80" height="80" rx="5" fill="#3b82f6" />
+                                        <rect x="270" y="90" width="80" height="20" fill="#2563eb" rx="5" />
+                                        <path d="M 270 110 L 350 110" stroke="#1d4ed8" stroke-width="2" />
+                                        <!-- Pipe connecting tank to building -->
+                                        <path d="M 270 150 L 240 150" stroke="#f59e0b" stroke-width="4" />
+                                    </svg>
+                                    <div><strong>PLTD (Diesel):</strong> Menggunakan mesin diesel pembakaran dalam.
+                                        Biasanya untuk pulau kecil/cadangan.</div>
+                                </div>
+
+                                <!-- PLTGU -->
+                                <div
+                                    style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #3b82f6;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                        style="border-radius:8px; background:linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%); margin-bottom:1rem; max-height:250px;">
+                                        <!-- Ground -->
+                                        <rect x="0" y="170" width="400" height="30" fill="#4b5563" />
+                                        <!-- Gas Turbine section -->
+                                        <rect x="20" y="130" width="100" height="40" fill="#cbd5e1" />
+                                        <!-- HRSG -->
+                                        <rect x="140" y="60" width="80" height="110" fill="#64748b" />
+                                        <rect x="145" y="70" width="70" height="90" fill="#475569" />
+                                        <line x1="145" y1="80" x2="215" y2="80" stroke="#334155" stroke-width="2" />
+                                        <line x1="145" y1="100" x2="215" y2="100" stroke="#334155" stroke-width="2" />
+                                        <line x1="145" y1="120" x2="215" y2="120" stroke="#334155" stroke-width="2" />
+                                        <!-- HRSG Stack -->
+                                        <rect x="170" y="20" width="20" height="40" fill="#9ca3af" />
+                                        <!-- Duct from GT to HRSG -->
+                                        <path d="M 120 140 L 140 140 L 140 160 L 120 160 Z" fill="#94a3b8" />
+                                        <!-- Steam Turbine section -->
+                                        <rect x="240" y="110" width="90" height="60" fill="#cbd5e1" />
+                                        <!-- Pipes from HRSG to ST -->
+                                        <path d="M 220 80 L 260 80 L 260 110" stroke="#ef4444" stroke-width="4"
+                                            fill="none" />
+                                        <!-- Generator -->
+                                        <rect x="330" y="130" width="40" height="40" fill="#10b981" />
+                                        <path d="M 370 170 L 380 90 L 390 170" stroke="#cbd5e1" stroke-width="2"
+                                            fill="none" />
+                                    </svg>
+                                    <div><strong>PLTGU (Gas & Uap):</strong> Kombinasi PLTG dan PLTU. Gas panas sisa
+                                        dari PLTG digunakan lagi untuk memanaskan air PLTU. Sangat efisien.</div>
+                                </div>
+
+                                <!-- PLTP -->
+                                <div
+                                    style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #10b981;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                        style="border-radius:8px; background:linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%); margin-bottom:1rem; max-height:250px;">
+                                        <!-- Sky and Mountains -->
+                                        <path d="M 0 130 Q 80 50 150 120 T 400 90 L 400 200 L 0 200 Z" fill="#22c55e"
+                                            opacity="0.6" />
+                                        <path d="M 0 150 Q 120 80 220 150 T 400 120 L 400 200 L 0 200 Z"
+                                            fill="#16a34a" />
+                                        <!-- Ground -->
+                                        <rect x="0" y="170" width="400" height="30" fill="#15803d" />
+
+                                        <!-- Wellhead -->
+                                        <rect x="40" y="140" width="20" height="30" fill="#475569" />
+                                        <path d="M 30 145 L 70 145" stroke="#f87171" stroke-width="3" />
+                                        <path d="M 50 140 L 50 100" stroke="#94a3b8" stroke-width="4" />
+                                        <circle cx="50" cy="90" r="15" fill="#ffffff" opacity="0.7" />
+                                        <circle cx="60" cy="80" r="20" fill="#ffffff" opacity="0.5" />
+
+                                        <!-- Pipelines on ground -->
+                                        <path d="M 50 155 L 80 155 L 80 165 L 140 165 L 140 150 L 200 150"
+                                            stroke="#9ca3af" stroke-width="6" fill="none" />
+
+                                        <!-- Moisture Separator (Cyclone) -->
+                                        <rect x="200" y="90" width="30" height="80" rx="15" fill="#64748b" />
+                                        <rect x="195" y="130" width="40" height="5" fill="#475569" />
+                                        <path d="M 230 110 L 260 110 L 260 150 L 300 150" stroke="#9ca3af"
+                                            stroke-width="6" fill="none" />
+
+                                        <!-- Power Plant Building -->
+                                        <rect x="300" y="110" width="80" height="60" fill="#e2e8f0" />
+                                        <!-- Steam vent on roof -->
+                                        <rect x="320" y="80" width="10" height="30" fill="#9ca3af" />
+                                        <circle cx="325" cy="60" r="15" fill="#ffffff" opacity="0.8" />
+                                        <circle cx="335" cy="50" r="20" fill="#ffffff" opacity="0.6" />
+                                    </svg>
+                                    <div><strong>PLTP (Panas Bumi):</strong> Memanfaatkan uap panas langsung dari perut
+                                        bumi.</div>
+                                </div>
+                            </div>
+
+                            <h4 style="margin-top: 1rem;">2. Pusat Listrik Tenaga Hydro (Air)</h4>
+                            <div
+                                style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #3b82f6; margin-bottom: 1.5rem;">
+                                <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                    style="border-radius:8px; background:linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%); margin-bottom:1rem; max-height:250px;">
+                                    <!-- Mountains/Background -->
+                                    <path d="M 0 100 L 100 20 L 200 120 L 300 40 L 400 120 L 400 200 L 0 200 Z"
+                                        fill="#22c55e" opacity="0.6" />
+                                    <!-- Reservoir Water (High level) -->
+                                    <path d="M 0 100 L 200 100 L 200 200 L 0 200 Z" fill="#3b82f6" opacity="0.8" />
+                                    <path d="M 0 110 Q 50 105 100 110 T 200 110 L 200 200 L 0 200 Z" fill="#2563eb"
+                                        opacity="0.8" />
+                                    <!-- Concrete Dam -->
+                                    <path d="M 180 90 L 220 90 L 260 200 L 160 200 Z" fill="#cbd5e1" />
+                                    <!-- Penstock (Pipe inside/outside dam) -->
+                                    <path d="M 190 140 L 230 180" stroke="#475569" stroke-width="8" />
+                                    <!-- Power House -->
+                                    <rect x="220" y="160" width="80" height="40" fill="#94a3b8" />
+                                    <!-- Tailrace Water (Discharge) -->
+                                    <path d="M 280 180 L 400 180 L 400 200 L 260 200 Z" fill="#60a5fa" opacity="0.8" />
+                                    <path d="M 300 185 Q 320 180 340 185 T 380 185" stroke="#ffffff" stroke-width="2"
+                                        fill="none" opacity="0.5" />
+                                </svg>
+                                <p style="margin-bottom:0; color:var(--text-main);">Memanfaatkan energi potensial
+                                    (ketinggian) dan kinetik (aliran) air bendungan/sungai untuk memutar turbin air
+                                    (PLTA).</p>
+                            </div>
+
+                            <h4 style="margin-top: 1rem;">3. Pusat Listrik Tenaga Nuklir (PLTN)</h4>
+                            <div
+                                style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #8b5cf6; margin-bottom: 1.5rem;">
+                                <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                    style="border-radius:8px; background:linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%); margin-bottom:1rem; max-height:250px;">
+                                    <!-- Ground -->
+                                    <rect x="0" y="170" width="400" height="30" fill="#4b5563" />
+                                    <!-- Water source -->
+                                    <rect x="300" y="175" width="100" height="25" fill="#3b82f6" />
+                                    <!-- Cooling Tower -->
+                                    <path d="M 230 170 Q 250 100 240 40 L 280 40 Q 270 100 290 170 Z" fill="#cbd5e1" />
+                                    <path d="M 230 170 Q 250 100 240 40" stroke="#9ca3af" stroke-width="1"
+                                        fill="none" />
+                                    <!-- Steam -->
+                                    <circle cx="260" cy="20" r="20" fill="#ffffff" opacity="0.8" />
+                                    <circle cx="240" cy="10" r="25" fill="#ffffff" opacity="0.6" />
+                                    <circle cx="280" cy="5" r="30" fill="#ffffff" opacity="0.6" />
+
+                                    <!-- Reactor Containment Building (Dome) -->
+                                    <path d="M 60 170 L 60 100 A 40 40 0 0 1 140 100 L 140 170 Z" fill="#f1f5f9" />
+                                    <!-- Auxiliary Building -->
+                                    <rect x="130" y="130" width="60" height="40" fill="#94a3b8" />
+                                    <!-- Lines on Dome to make it look 3D/structural -->
+                                    <path d="M 60 100 A 40 20 0 0 0 140 100" stroke="#cbd5e1" stroke-width="2"
+                                        fill="none" />
+                                    <path d="M 60 135 A 40 10 0 0 0 140 135" stroke="#cbd5e1" stroke-width="2"
+                                        fill="none" />
+                                    <!-- Transmission Tower -->
+                                    <path d="M 360 170 L 370 100 L 380 170" stroke="#cbd5e1" stroke-width="2"
+                                        fill="none" />
+                                    <path d="M 350 120 L 390 120" stroke="#cbd5e1" stroke-width="2" />
+                                </svg>
+                                <p style="margin-bottom:0; color:var(--text-main);">Menggunakan reaksi fisi nuklir
+                                    (pembelahan inti atom Uranium/Plutonium) untuk menghasilkan panas ekstrem pembentuk
+                                    uap.</p>
+                            </div>
+
+                            <div class="card-real-life">
+                                <strong><i class="fas fa-lightbulb" style="color:var(--warning)"></i> Contoh di
+                                    Kehidupan Nyata:</strong><br>
+
+                                <div
+                                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+                                    <!-- Suralaya -->
+                                    <div
+                                        style="background: rgba(0,0,0,0.2); border: 1px solid #ef4444; border-radius: 12px; padding: 1rem; text-align: center;">
+                                        <svg viewBox="0 0 100 100" width="60" height="60"
+                                            style="margin-bottom: 0.5rem;">
+                                            <rect x="10" y="40" width="80" height="50" fill="#64748b" />
+                                            <rect x="25" y="10" width="15" height="50" fill="#f87171" />
+                                            <rect x="60" y="10" width="15" height="50" fill="#f87171" />
+                                            <circle cx="32" cy="0" r="10" fill="#cbd5e1" opacity="0.8" />
+                                            <circle cx="67" cy="0" r="10" fill="#cbd5e1" opacity="0.8" />
+                                        </svg>
+                                        <h5 style="color: white; margin-bottom: 0.25rem; font-size: 0.95rem;">PLTU
+                                            Suralaya</h5>
+                                        <span style="color: #fca5a5; font-size: 0.8rem;">Banten</span>
+                                    </div>
+
+                                    <!-- Kamojang -->
+                                    <div
+                                        style="background: rgba(0,0,0,0.2); border: 1px solid #10b981; border-radius: 12px; padding: 1rem; text-align: center;">
+                                        <svg viewBox="0 0 100 100" width="60" height="60"
+                                            style="margin-bottom: 0.5rem;">
+                                            <path d="M 10 90 L 50 30 L 90 90 Z" fill="#059669" />
+                                            <rect x="45" y="60" width="10" height="30" fill="#cbd5e1" />
+                                            <circle cx="50" cy="45" r="12" fill="#ffffff" opacity="0.9" />
+                                            <circle cx="50" cy="30" r="15" fill="#ffffff" opacity="0.7" />
+                                        </svg>
+                                        <h5 style="color: white; margin-bottom: 0.25rem; font-size: 0.95rem;">PLTP
+                                            Kamojang</h5>
+                                        <span style="color: #6ee7b7; font-size: 0.8rem;">Jawa Barat</span>
+                                    </div>
+
+                                    <!-- Cirata -->
+                                    <div
+                                        style="background: rgba(0,0,0,0.2); border: 1px solid #3b82f6; border-radius: 12px; padding: 1rem; text-align: center;">
+                                        <svg viewBox="0 0 100 100" width="60" height="60"
+                                            style="margin-bottom: 0.5rem;">
+                                            <path d="M 0 90 L 100 90 L 100 60 L 0 60 Z" fill="#2563eb" />
+                                            <path d="M 30 10 L 70 10 L 90 90 L 10 90 Z" fill="#94a3b8" />
+                                            <rect x="40" y="65" width="20" height="25" fill="#475569" />
+                                            <path d="M 50 70 L 50 90" stroke="#93c5fd" stroke-width="4" />
+                                        </svg>
+                                        <h5 style="color: white; margin-bottom: 0.25rem; font-size: 0.95rem;">PLTA
+                                            Cirata</h5>
+                                        <span style="color: #93c5fd; font-size: 0.8rem;">Jawa Barat</span>
+                                    </div>
+                                </div>
+
+                                Di Indonesia, sebagian besar listrik disuplai oleh PLTU raksasa seperti <strong>PLTU
+                                    Suralaya</strong> di Banten. Sementara untuk energi bersih terbarukan, kita memiliki
+                                <strong>PLTP Kamojang</strong> di Jawa Barat yang memanfaatkan panas gunung berapi, dan
+                                <strong>PLTA Cirata</strong> yang merupakan PLTA terbesar di Asia Tenggara.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub Materi B -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>B. Transmisi 3 Fasa</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <p>Sistem transmisi berfungsi menyalurkan energi listrik dari Pembangkit ke Pusat Beban
+                                (Gardu Induk) melintasi jarak jauh. Transmisi menggunakan tegangan ekstra tinggi untuk
+                                meminimalkan kerugian daya (rugi I²R).</p>
+
+                            <div
+                                style="text-align:center; padding: 1.5rem; background:rgba(0,0,0,0.2); border-radius:12px; margin: 1.5rem 0; border: 1px solid var(--border-light);">
+                                <svg width="120" height="120" viewBox="0 0 100 100" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Menara Baja -->
+                                    <path d="M50 10L35 90M50 10L65 90" stroke="#10b981" stroke-width="4"
+                                        stroke-linecap="round" />
+                                    <path d="M25 40h50M15 60h70" stroke="#10b981" stroke-width="4"
+                                        stroke-linecap="round" />
+                                    <path d="M38 40l24 50M62 40L38 90M29 60l42-20M71 60L29 40" stroke="#10b981"
+                                        stroke-width="2" opacity="0.6" />
+                                    <!-- Kabel Udara -->
+                                    <path d="M0 45Q 50 65 100 45" stroke="#cbd5e1" stroke-width="2" fill="none" />
+                                    <path d="M0 65Q 50 85 100 65" stroke="#cbd5e1" stroke-width="2" fill="none" />
+                                </svg>
+                                <div style="color:var(--text-muted); font-size: 0.85rem; margin-top:0.5rem;">Ilustrasi
+                                    Saluran Transmisi Udara (SUTET/SUTT)</div>
+                            </div>
+
+                            <h4>1. Berdasarkan Pemasangannya</h4>
+                            <div style="display:flex; flex-direction:column; gap:1.5rem; margin:1.5rem 0;">
+                                <!-- Saluran Udara -->
+                                <div
+                                    style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #3b82f6;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                        style="border-radius:8px; background:linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%); margin-bottom:1rem; max-height:250px;">
+                                        <!-- Sky -->
+                                        <circle cx="50" cy="50" r="20" fill="#fef08a" />
+                                        <path d="M 300 40 Q 320 20 340 40 Q 360 30 380 50 Q 350 70 300 40 Z"
+                                            fill="#ffffff" opacity="0.8" />
+                                        <!-- Ground -->
+                                        <path d="M 0 150 Q 200 130 400 160 L 400 200 L 0 200 Z" fill="#4ade80" />
+                                        <!-- Tower Structure -->
+                                        <path d="M 180 200 L 200 50 L 220 200 Z" fill="none" stroke="#64748b"
+                                            stroke-width="4" />
+                                        <path d="M 190 120 L 210 120" stroke="#64748b" stroke-width="4" />
+                                        <path d="M 195 80 L 205 80" stroke="#64748b" stroke-width="4" />
+                                        <path d="M 185 160 L 215 160" stroke="#64748b" stroke-width="4" />
+                                        <!-- Cross arms -->
+                                        <path d="M 140 80 L 260 80" stroke="#64748b" stroke-width="6" />
+                                        <path d="M 120 120 L 280 120" stroke="#64748b" stroke-width="6" />
+                                        <!-- Insulators -->
+                                        <rect x="135" y="80" width="10" height="20" fill="#cbd5e1" />
+                                        <rect x="255" y="80" width="10" height="20" fill="#cbd5e1" />
+                                        <rect x="115" y="120" width="10" height="25" fill="#cbd5e1" />
+                                        <rect x="275" y="120" width="10" height="25" fill="#cbd5e1" />
+                                        <!-- Cables -->
+                                        <path d="M 0 60 Q 70 110 140 100 Q 270 120 400 70" stroke="#475569"
+                                            stroke-width="2" fill="none" />
+                                        <path d="M 0 100 Q 60 150 120 145 Q 260 170 400 110" stroke="#475569"
+                                            stroke-width="2" fill="none" />
+                                        <path d="M 0 60 Q 130 110 260 100 Q 330 100 400 60" stroke="#475569"
+                                            stroke-width="2" fill="none" />
+                                        <path d="M 0 100 Q 140 150 280 145 Q 340 145 400 90" stroke="#475569"
+                                            stroke-width="2" fill="none" />
+                                    </svg>
+                                    <div><strong>Saluran Udara (Overhead Lines):</strong> Kabel ditarik di udara
+                                        menggunakan menara (tower) baja. Murah tapi rentan terhadap gangguan cuaca
+                                        (petir, angin).</div>
+                                </div>
+
+                                <!-- Saluran Kabel Tanah -->
+                                <div
+                                    style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #f59e0b;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                        style="border-radius:8px; background:#e2e8f0; margin-bottom:1rem; max-height:250px;">
+                                        <!-- City Surface -->
+                                        <rect x="0" y="0" width="400" height="60" fill="#87CEEB" />
+                                        <rect x="0" y="60" width="400" height="20" fill="#a3e635" />
+                                        <rect x="150" y="60" width="100" height="20" fill="#9ca3af" />
+                                        <!-- Streetlamp -->
+                                        <rect x="20" y="20" width="4" height="40" fill="#475569" />
+                                        <path d="M 20 20 Q 30 10 40 20" stroke="#475569" stroke-width="4" fill="none" />
+                                        <circle cx="40" cy="22" r="5" fill="#fef08a" />
+
+                                        <!-- Soil Layers -->
+                                        <rect x="0" y="80" width="400" height="120" fill="#854d0e" />
+                                        <rect x="0" y="100" width="400" height="100" fill="#713f12" />
+
+                                        <!-- Concrete Trench -->
+                                        <rect x="120" y="110" width="160" height="70" rx="5" fill="#94a3b8" />
+                                        <rect x="130" y="120" width="140" height="50" rx="3" fill="#1e293b" />
+
+                                        <!-- Cables Cross Section (3 Phases) -->
+                                        <circle cx="160" cy="145" r="15" fill="#ef4444" />
+                                        <circle cx="160" cy="145" r="8" fill="#fcd34d" />
+
+                                        <circle cx="200" cy="145" r="15" fill="#f59e0b" />
+                                        <circle cx="200" cy="145" r="8" fill="#fcd34d" />
+
+                                        <circle cx="240" cy="145" r="15" fill="#10b981" />
+                                        <circle cx="240" cy="145" r="8" fill="#fcd34d" />
+
+                                        <!-- Cable labels/stripes -->
+                                        <path d="M 120 185 L 150 160" stroke="#ffffff" stroke-width="2" fill="none" />
+                                        <text x="120" y="195" fill="#ffffff" font-size="12"
+                                            font-family="sans-serif">Kabel Tanah 3 Fasa</text>
+                                    </svg>
+                                    <div><strong>Saluran Kabel Tanah (Underground Cable):</strong> Kabel ditanam di
+                                        bawah tanah. Estetika lingkungan sangat bagus dan aman dari cuaca ekstrim, tapi
+                                        biaya instalasi sangat mahal dan perbaikan lebih sulit jika terjadi gangguan.
+                                    </div>
+                                </div>
+
+                                <!-- Saluran Isolasi Gas -->
+                                <div
+                                    style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #10b981;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                        style="border-radius:8px; background:#1e293b; margin-bottom:1rem; max-height:250px;">
+                                        <!-- Background grid for tech feel -->
+                                        <path
+                                            d="M 40 0 L 40 160 M 120 0 L 120 160 M 200 0 L 200 160 M 280 0 L 280 160 M 360 0 L 360 160"
+                                            stroke="#334155" stroke-width="2" />
+                                        <!-- Floor -->
+                                        <rect x="0" y="160" width="400" height="40" fill="#475569" />
+                                        <path d="M 0 160 L 400 160" stroke="#cbd5e1" stroke-width="4" />
+
+                                        <!-- GIS Tubes (Shiny metallic) -->
+                                        <rect x="50" y="60" width="300" height="40" rx="20" fill="#94a3b8" />
+                                        <rect x="50" y="65" width="300" height="15" fill="#e2e8f0" />
+
+                                        <!-- Vertical branches -->
+                                        <rect x="80" y="100" width="30" height="60" fill="#94a3b8" />
+                                        <rect x="185" y="100" width="30" height="60" fill="#94a3b8" />
+                                        <rect x="290" y="100" width="30" height="60" fill="#94a3b8" />
+
+                                        <!-- Flanges -->
+                                        <rect x="75" y="95" width="40" height="10" fill="#64748b" />
+                                        <rect x="180" y="95" width="40" height="10" fill="#64748b" />
+                                        <rect x="285" y="95" width="40" height="10" fill="#64748b" />
+
+                                        <rect x="75" y="145" width="40" height="15" fill="#334155" />
+                                        <rect x="180" y="145" width="40" height="15" fill="#334155" />
+                                        <rect x="285" y="145" width="40" height="15" fill="#334155" />
+
+                                        <!-- Control Boxes -->
+                                        <rect x="100" y="110" width="20" height="30" fill="#f87171" />
+                                        <rect x="205" y="110" width="20" height="30" fill="#f87171" />
+                                        <rect x="310" y="110" width="20" height="30" fill="#f87171" />
+
+                                        <!-- SF6 Gas label badge -->
+                                        <rect x="170" y="20" width="60" height="30" rx="5" fill="#10b981" />
+                                        <text x="200" y="40" fill="#ffffff" font-size="14" font-weight="bold"
+                                            text-anchor="middle" font-family="sans-serif">SF6 Gas</text>
+                                        <path d="M 200 50 L 200 60" stroke="#10b981" stroke-width="2" />
+                                    </svg>
+                                    <div><strong>Saluran Isolasi Gas (GIS - Gas Insulated Switchgear):</strong>
+                                        Menggunakan gas SF6 (Sulfur Heksafluorida) bertekanan sebagai isolator di dalam
+                                        pipa pelindung. Sangat menghemat ruang, aman, dan cocok untuk gardu induk di
+                                        pusat kota gedung bertingkat.</div>
+                                </div>
+                            </div>
+
+                            <h4 style="margin-top: 1rem;">2. Berdasarkan Tegangan (di Indonesia)</h4>
+                            <div style="display:flex; flex-direction:column; gap:1.5rem; margin:1.5rem 0;">
+                                <!-- SUTET -->
+                                <div
+                                    style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #ef4444;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                        style="border-radius:8px; background:linear-gradient(to bottom, #1e1b4b 0%, #312e81 100%); margin-bottom:1rem; max-height:250px;">
+                                        <!-- Ground -->
+                                        <path d="M 0 160 Q 200 140 400 170 L 400 200 L 0 200 Z" fill="#064e3b" />
+                                        <!-- Massive SUTET Tower -->
+                                        <path d="M 160 200 L 200 20 L 240 200 Z" fill="none" stroke="#94a3b8"
+                                            stroke-width="6" />
+                                        <path d="M 170 150 L 230 150 M 180 100 L 220 100 M 190 60 L 210 60"
+                                            stroke="#94a3b8" stroke-width="4" />
+                                        <!-- Cross arms (Wide) -->
+                                        <path d="M 80 80 L 320 80 M 100 120 L 300 120 M 120 160 L 280 160"
+                                            stroke="#94a3b8" stroke-width="8" />
+                                        <!-- Long Insulators -->
+                                        <rect x="75" y="80" width="10" height="30" fill="#fcd34d" />
+                                        <rect x="315" y="80" width="10" height="30" fill="#fcd34d" />
+                                        <rect x="95" y="120" width="10" height="30" fill="#fcd34d" />
+                                        <rect x="295" y="120" width="10" height="30" fill="#fcd34d" />
+                                        <rect x="115" y="160" width="10" height="30" fill="#fcd34d" />
+                                        <rect x="275" y="160" width="10" height="30" fill="#fcd34d" />
+                                        <!-- Bundled Conductors (4 wires represented by thicker glowing lines) -->
+                                        <path d="M 0 60 Q 40 100 80 110 Q 200 140 400 80" stroke="#fbbf24"
+                                            stroke-width="3" fill="none" />
+                                        <!-- Glowing Voltage Badge -->
+                                        <rect x="160" y="20" width="80" height="30" rx="15" fill="#ef4444"
+                                            opacity="0.9" />
+                                        <text x="200" y="40" fill="#ffffff" font-size="16" font-weight="bold"
+                                            text-anchor="middle" font-family="sans-serif">500 kV</text>
+                                        <!-- Lightning/Energy effect -->
+                                        <path d="M 80 120 L 70 130 L 80 140 L 75 150" stroke="#fbbf24" stroke-width="2"
+                                            fill="none" />
+                                    </svg>
+                                    <div><strong>SUTET (Saluran Udara Tegangan Ekstra Tinggi):</strong> 200 kV – 500 kV.
+                                        Menggunakan menara baja ekstra tinggi dan isolator sangat panjang. Digunakan
+                                        untuk transmisi listrik jarak jauh antar provinsi.</div>
+                                </div>
+
+                                <!-- SUTT -->
+                                <div
+                                    style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #f59e0b;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                        style="border-radius:8px; background:linear-gradient(to bottom, #3b82f6 0%, #93c5fd 100%); margin-bottom:1rem; max-height:250px;">
+                                        <!-- Ground -->
+                                        <path d="M 0 160 Q 200 140 400 170 L 400 200 L 0 200 Z" fill="#22c55e" />
+                                        <!-- SUTT Tower (Smaller) -->
+                                        <path d="M 180 200 L 200 40 L 220 200 Z" fill="none" stroke="#64748b"
+                                            stroke-width="4" />
+                                        <path d="M 185 160 L 215 160 M 190 120 L 210 120 M 195 80 L 205 80"
+                                            stroke="#64748b" stroke-width="3" />
+                                        <!-- Cross arms (Narrower) -->
+                                        <path d="M 130 90 L 270 90 M 150 130 L 250 130" stroke="#64748b"
+                                            stroke-width="6" />
+                                        <!-- Shorter Insulators -->
+                                        <rect x="125" y="90" width="10" height="15" fill="#cbd5e1" />
+                                        <rect x="265" y="90" width="10" height="15" fill="#cbd5e1" />
+                                        <rect x="145" y="130" width="10" height="15" fill="#cbd5e1" />
+                                        <rect x="245" y="130" width="10" height="15" fill="#cbd5e1" />
+                                        <!-- Single Conductors -->
+                                        <path d="M 0 80 Q 60 100 130 105 Q 260 120 400 70" stroke="#1e293b"
+                                            stroke-width="2" fill="none" />
+                                        <!-- Voltage Badge -->
+                                        <rect x="160" y="20" width="80" height="30" rx="15" fill="#f59e0b"
+                                            opacity="0.9" />
+                                        <text x="200" y="40" fill="#ffffff" font-size="16" font-weight="bold"
+                                            text-anchor="middle" font-family="sans-serif">150 kV</text>
+                                    </svg>
+                                    <div><strong>SUTT (Saluran Udara Tegangan Tinggi):</strong> 30 kV – 150 kV. Menara
+                                        lebih kecil dibandingkan SUTET, digunakan untuk menyalurkan listrik dari Gardu
+                                        Induk SUTET ke Gardu Induk Distribusi.</div>
+                                </div>
+
+                                <!-- SKTT -->
+                                <div
+                                    style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #10b981;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto"
+                                        style="border-radius:8px; background:#e2e8f0; margin-bottom:1rem; max-height:250px;">
+                                        <!-- City Surface with Buildings -->
+                                        <rect x="0" y="0" width="400" height="80" fill="#60a5fa" />
+                                        <rect x="20" y="20" width="50" height="60" fill="#94a3b8" />
+                                        <rect x="80" y="40" width="60" height="40" fill="#cbd5e1" />
+                                        <rect x="150" y="10" width="80" height="70" fill="#64748b" />
+                                        <rect x="240" y="30" width="40" height="50" fill="#94a3b8" />
+                                        <rect x="290" y="50" width="90" height="30" fill="#cbd5e1" />
+                                        <rect x="0" y="80" width="400" height="10" fill="#1e293b" />
+
+                                        <!-- Soil -->
+                                        <rect x="0" y="90" width="400" height="110" fill="#713f12" />
+
+                                        <!-- Duct Bank -->
+                                        <rect x="100" y="110" width="200" height="60" rx="5" fill="#475569" />
+
+                                        <!-- Thick SKTT Cables -->
+                                        <circle cx="140" cy="140" r="20" fill="#334155" />
+                                        <circle cx="140" cy="140" r="14" fill="#ef4444" />
+                                        <circle cx="140" cy="140" r="6" fill="#fcd34d" />
+
+                                        <circle cx="200" cy="140" r="20" fill="#334155" />
+                                        <circle cx="200" cy="140" r="14" fill="#f59e0b" />
+                                        <circle cx="200" cy="140" r="6" fill="#fcd34d" />
+
+                                        <circle cx="260" cy="140" r="20" fill="#334155" />
+                                        <circle cx="260" cy="140" r="14" fill="#10b981" />
+                                        <circle cx="260" cy="140" r="6" fill="#fcd34d" />
+
+                                        <!-- Voltage Badge -->
+                                        <rect x="160" y="175" width="80" height="20" rx="10" fill="#f59e0b" />
+                                        <text x="200" y="190" fill="#ffffff" font-size="12" font-weight="bold"
+                                            text-anchor="middle" font-family="sans-serif">SKTT 150 kV</text>
+                                    </svg>
+                                    <div><strong>SKTT (Saluran Kabel Tegangan Tinggi):</strong> 30 kV – 150 kV. Kabel
+                                        ini ditanam di bawah tanah, biasanya di sepanjang pinggir jalan area perkotaan
+                                        padat di mana menara SUTT tidak mungkin dibangun.</div>
+                                </div>
+                            </div>
+
+                            <div class="card-real-life">
+                                <strong><i class="fas fa-lightbulb" style="color:var(--warning)"></i> Contoh di
+                                    Kehidupan Nyata:</strong><br>
+
+                                <div
+                                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                                    <!-- SUTET -->
+                                    <div
+                                        style="background: rgba(0,0,0,0.2); border-radius: 12px; overflow: hidden; border: 1px solid #ef4444;">
+                                        <svg viewBox="0 0 300 150" width="100%" height="auto"
+                                            style="display: block; background: #38bdf8;">
+                                            <path d="M 0 100 Q 50 60 100 100 T 300 100 L 300 150 L 0 150 Z"
+                                                fill="#22c55e" />
+                                            <path d="M 0 130 L 300 130 L 300 150 L 0 150 Z" fill="#475569" />
+                                            <path d="M 0 140 L 300 140" stroke="#ffffff" stroke-width="2"
+                                                stroke-dasharray="10, 5" fill="none" />
+                                            <rect x="50" y="122" width="30" height="12" rx="4" fill="#ef4444" />
+                                            <circle cx="57" cy="134" r="4" fill="#1e293b" />
+                                            <circle cx="73" cy="134" r="4" fill="#1e293b" />
+                                            <!-- Tower -->
+                                            <path d="M 140 130 L 150 40 L 160 130 Z" fill="none" stroke="#94a3b8"
+                                                stroke-width="3" />
+                                            <path d="M 130 70 L 170 70 M 135 100 L 165 100" stroke="#94a3b8"
+                                                stroke-width="3" />
+                                            <path d="M 0 65 Q 75 85 150 80 Q 225 90 300 70" stroke="#1e293b"
+                                                stroke-width="1.5" fill="none" />
+                                        </svg>
+                                        <div style="padding: 0.75rem; text-align: center;">
+                                            <h5 style="color: white; margin-bottom: 0.2rem; font-size: 0.95rem;">Tol
+                                                Lintas Jawa</h5>
+                                            <span style="color: #fca5a5; font-size: 0.8rem;">Jaringan SUTET 500
+                                                kV</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- SKTT -->
+                                    <div
+                                        style="background: rgba(0,0,0,0.2); border-radius: 12px; overflow: hidden; border: 1px solid #f59e0b;">
+                                        <svg viewBox="0 0 300 150" width="100%" height="auto"
+                                            style="display: block; background: #64748b;">
+                                            <!-- Skyline -->
+                                            <rect x="20" y="40" width="40" height="70" fill="#94a3b8" />
+                                            <rect x="70" y="20" width="50" height="90" fill="#cbd5e1" />
+                                            <rect x="130" y="60" width="40" height="50" fill="#475569" />
+                                            <rect x="180" y="10" width="60" height="100" fill="#e2e8f0" />
+                                            <rect x="250" y="50" width="30" height="60" fill="#94a3b8" />
+                                            <rect x="80" y="30" width="10" height="10" fill="#fef08a" />
+                                            <rect x="190" y="20" width="10" height="10" fill="#fef08a" />
+                                            <!-- Street -->
+                                            <rect x="0" y="110" width="300" height="10" fill="#1e293b" />
+                                            <!-- Underground -->
+                                            <rect x="0" y="120" width="300" height="30" fill="#713f12" />
+                                            <!-- SKTT Trench -->
+                                            <rect x="0" y="125" width="280" height="10" rx="3" fill="#f59e0b" />
+                                            <rect x="0" y="127" width="280" height="6" fill="#fef08a" opacity="0.6" />
+                                        </svg>
+                                        <div style="padding: 0.75rem; text-align: center;">
+                                            <h5 style="color: white; margin-bottom: 0.2rem; font-size: 0.95rem;">Pusat
+                                                Kota Jakarta</h5>
+                                            <span style="color: #fcd34d; font-size: 0.8rem;">Jaringan SKTT Bawah
+                                                Tanah</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                Saat berkendara di jalan tol lintas Jawa, kita sering melihat menara baja raksasa dengan
+                                banyak isolator kaca bergantung. Itu adalah sistem <strong>SUTET 500 kV</strong> yang
+                                menghubungkan pembangkit di Jawa Timur ke beban padat di Jakarta. Di pusat kota Jakarta
+                                seperti Sudirman, kabel tersebut diganti dengan <strong>SKTT</strong> di bawah tanah
+                                agar kota rapi.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub Materi C -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>C. Distribusi 3 Fasa</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <p>Distribusi adalah tahap akhir yang membagikan listrik dari Gardu Induk ke konsumen akhir
+                                (pabrik, bisnis, rumah tangga).</p>
+
+                            <div
+                                style="text-align:center; padding: 1.5rem; background:rgba(0,0,0,0.2); border-radius:12px; margin: 1.5rem 0; border: 1px solid var(--border-light);">
+                                <svg width="120" height="120" viewBox="0 0 100 100" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Tiang Beton -->
+                                    <path d="M50 10v80" stroke="#8b5cf6" stroke-width="6" stroke-linecap="round" />
+                                    <!-- Crossarms -->
+                                    <path d="M30 20h40M35 35h30" stroke="#8b5cf6" stroke-width="4"
+                                        stroke-linecap="round" />
+                                    <!-- Isolator -->
+                                    <circle cx="30" cy="17" r="3" fill="#cbd5e1" />
+                                    <circle cx="50" cy="17" r="3" fill="#cbd5e1" />
+                                    <circle cx="70" cy="17" r="3" fill="#cbd5e1" />
+                                    <!-- Transformator / Trafo Distribusi -->
+                                    <rect x="42" y="45" width="16" height="20" rx="2" fill="#f59e0b" />
+                                    <path d="M42 50h16M42 55h16M42 60h16" stroke="#000" stroke-width="1"
+                                        opacity="0.3" />
+                                    <!-- Kabel JTM -->
+                                    <path d="M0 15Q 50 30 100 15" stroke="#cbd5e1" stroke-width="2" fill="none"
+                                        opacity="0.7" />
+                                    <path d="M0 25Q 50 40 100 25" stroke="#cbd5e1" stroke-width="2" fill="none"
+                                        opacity="0.7" />
+                                    <!-- Kabel JTR (Twisted) ke Rumah -->
+                                    <path d="M50 60Q 75 75 100 70" stroke="#cbd5e1" stroke-width="3" fill="none" />
+                                </svg>
+                                <div style="color:var(--text-muted); font-size: 0.85rem; margin-top:0.5rem;">Ilustrasi
+                                    Tiang Distribusi & Trafo (Gardu Distribusi)</div>
+                            </div>
+
+                            <h4>1. Menurut Nilai Tegangannya</h4>
+                            <div style="display:flex; flex-direction:column; gap:1.5rem; margin:1.5rem 0;">
+                                <!-- JTM -->
+                                <div style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #3b82f6;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto" style="border-radius:8px; background:#e0f2fe; margin-bottom:1rem; max-height:250px;">
+                                        <!-- Sky -->
+                                        <rect x="0" y="0" width="400" height="200" fill="#bae6fd" />
+                                        <!-- Pole -->
+                                        <rect x="190" y="50" width="20" height="150" fill="#94a3b8" />
+                                        <!-- Crossarm -->
+                                        <rect x="120" y="80" width="160" height="10" fill="#64748b" />
+                                        <!-- Insulators -->
+                                        <path d="M 130 65 L 140 80 M 130 65 L 120 80" stroke="#cbd5e1" stroke-width="4" />
+                                        <path d="M 270 65 L 280 80 M 270 65 L 260 80" stroke="#cbd5e1" stroke-width="4" />
+                                        <path d="M 200 45 L 210 50 M 200 45 L 190 50" stroke="#cbd5e1" stroke-width="4" /> <!-- middle insulator on top of pole -->
+                                        <!-- Cables -->
+                                        <path d="M 0 40 Q 130 75 130 65 Q 260 55 400 70" stroke="#475569" stroke-width="2" fill="none"/>
+                                        <path d="M 0 60 Q 200 55 200 45 Q 300 35 400 50" stroke="#475569" stroke-width="2" fill="none"/>
+                                        <path d="M 0 80 Q 270 75 270 65 Q 350 75 400 90" stroke="#475569" stroke-width="2" fill="none"/>
+                                        <!-- Voltage Badge -->
+                                        <rect x="160" y="10" width="80" height="25" rx="12" fill="#3b82f6" />
+                                        <text x="200" y="27" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">20 kV</text>
+                                    </svg>
+                                    <div><strong>Saluran Distribusi Primer (Jaringan Tegangan Menengah - JTM):</strong> Umumnya 20 kV di Indonesia. Ditarik dari Gardu Induk ke Gardu Distribusi (trafo tiang). Menggunakan 3 fasa.</div>
+                                </div>
+                                <!-- JTR -->
+                                <div style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #10b981;">
+                                    <svg viewBox="0 0 400 200" width="100%" height="auto" style="border-radius:8px; background:#dcfce7; margin-bottom:1rem; max-height:250px;">
+                                        <!-- House -->
+                                        <rect x="250" y="80" width="120" height="120" fill="#fef3c7" />
+                                        <polygon points="230,80 310,30 390,80" fill="#ef4444" />
+                                        <!-- kWh Meter -->
+                                        <rect x="270" y="120" width="20" height="30" fill="#e2e8f0" stroke="#94a3b8" />
+                                        <circle cx="280" cy="130" r="6" fill="#10b981" />
+                                        <!-- Pole -->
+                                        <rect x="40" y="20" width="20" height="180" fill="#94a3b8" />
+                                        <!-- Twisted Cable (drawn as thick braided or simply black wire twisting) -->
+                                        <path d="M 50 100 Q 150 150 270 120" stroke="#1e293b" stroke-width="6" fill="none" stroke-dasharray="8 2"/>
+                                        <!-- Voltage Badge -->
+                                        <rect x="130" y="60" width="120" height="25" rx="12" fill="#10b981" />
+                                        <text x="190" y="77" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">220 V / 380 V</text>
+                                    </svg>
+                                    <div><strong>Saluran Distribusi Sekunder (Jaringan Tegangan Rendah - JTR):</strong> Tegangan diturunkan ke 380 V (3 fasa) atau 220 V (1 fasa) menuju rumah warga melalui kabel <i>twisted</i>.</div>
+                                </div>
+                            </div>
+
+                            <h4 style="margin-top: 1rem;">2. Menurut Bentuk Tegangannya</h4>
+                            <div style="display:flex; flex-direction:column; gap:1.5rem; margin:1.5rem 0;">
+                                <div style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #f59e0b;">
+                                    <div style="display: flex; gap: 1rem;">
+                                        <!-- AC -->
+                                        <div style="flex: 1; text-align: center;">
+                                            <svg viewBox="0 0 200 100" width="100%" height="auto" style="background:#fff; border-radius:8px; margin-bottom: 0.5rem;">
+                                                <!-- Grid -->
+                                                <line x1="0" y1="50" x2="200" y2="50" stroke="#cbd5e1" stroke-width="1" />
+                                                <line x1="20" y1="0" x2="20" y2="100" stroke="#cbd5e1" stroke-width="1" />
+                                                <!-- Sine Wave -->
+                                                <path d="M 20 50 Q 60 10 100 50 T 180 50" stroke="#3b82f6" stroke-width="4" fill="none" />
+                                            </svg>
+                                            <strong>Arus Bolak-Balik (AC)</strong><br>
+                                            <span style="font-size: 0.85rem; color: var(--text-muted);">Mayoritas absolut sistem distribusi.</span>
+                                        </div>
+                                        <!-- DC -->
+                                        <div style="flex: 1; text-align: center;">
+                                            <svg viewBox="0 0 200 100" width="100%" height="auto" style="background:#fff; border-radius:8px; margin-bottom: 0.5rem;">
+                                                <!-- Grid -->
+                                                <line x1="0" y1="80" x2="200" y2="80" stroke="#cbd5e1" stroke-width="1" />
+                                                <line x1="20" y1="0" x2="20" y2="100" stroke="#cbd5e1" stroke-width="1" />
+                                                <!-- Straight Line -->
+                                                <path d="M 20 30 L 180 30" stroke="#ef4444" stroke-width="4" fill="none" />
+                                            </svg>
+                                            <strong>Arus Searah (DC)</strong><br>
+                                            <span style="font-size: 0.85rem; color: var(--text-muted);">Hanya untuk area/industri khusus.</span>
+                                        </div>
+                                    </div>
+                                    <p style="margin-top:1rem; margin-bottom:0;">Sistem distribusi arus bolak-balik (AC) dan arus searah (DC). Mayoritas absolut menggunakan sistem AC karena mudah diturunkan/dinaikkan tegangannya menggunakan transformator.</p>
+                                </div>
+                            </div>
+
+                            <h4 style="margin-top: 1rem;">3. Menurut Tipe Konduktor</h4>
+                            <div style="display:flex; flex-direction:column; gap:1.5rem; margin:1.5rem 0;">
+                                <!-- Udara -->
+                                <div style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #3b82f6;">
+                                    <svg viewBox="0 0 400 150" width="100%" height="auto" style="border-radius:8px; background:#e0f2fe; margin-bottom:1rem; max-height:200px;">
+                                        <!-- Pole & Wires -->
+                                        <rect x="80" y="20" width="10" height="130" fill="#94a3b8" />
+                                        <rect x="300" y="20" width="10" height="130" fill="#94a3b8" />
+                                        <path d="M 0 50 Q 190 70 400 50" stroke="#1e293b" stroke-width="2" fill="none" />
+                                        <path d="M 0 70 Q 190 90 400 70" stroke="#1e293b" stroke-width="2" fill="none" />
+                                    </svg>
+                                    <div><strong>Saluran Udara:</strong> Kabel telanjang (BC/AAAC) atau berisolasi setengah (twisted cable) yang ditarik antar tiang beton/besi. Biaya lebih murah tapi rentan cuaca.</div>
+                                </div>
+                                <!-- Bawah Tanah -->
+                                <div style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #f59e0b;">
+                                    <svg viewBox="0 0 400 150" width="100%" height="auto" style="border-radius:8px; background:#f3f4f6; margin-bottom:1rem; max-height:200px;">
+                                        <!-- Road -->
+                                        <rect x="0" y="0" width="400" height="60" fill="#9ca3af" />
+                                        <path d="M 0 30 L 400 30" stroke="#ffffff" stroke-width="4" stroke-dasharray="20 20" />
+                                        <!-- Soil -->
+                                        <rect x="0" y="60" width="400" height="90" fill="#713f12" />
+                                        <!-- Cable Trench -->
+                                        <rect x="0" y="90" width="400" height="30" fill="#f59e0b" opacity="0.3" />
+                                        <!-- Cable -->
+                                        <path d="M 0 105 L 400 105" stroke="#ef4444" stroke-width="8" />
+                                        <path d="M 0 105 L 400 105" stroke="#000000" stroke-width="2" stroke-dasharray="5 5" />
+                                    </svg>
+                                    <div><strong>Saluran Bawah Tanah:</strong> Ditanam untuk estetika perumahan elit atau area komersial. Bebas gangguan cuaca namun biaya mahal.</div>
+                                </div>
+                                <!-- Bawah Laut -->
+                                <div style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #10b981;">
+                                    <svg viewBox="0 0 400 150" width="100%" height="auto" style="border-radius:8px; background:#bae6fd; margin-bottom:1rem; max-height:200px;">
+                                        <!-- Sea -->
+                                        <rect x="0" y="40" width="400" height="110" fill="#0284c7" />
+                                        <!-- Boat -->
+                                        <path d="M 150 40 L 170 60 L 230 60 L 250 40 Z" fill="#fef08a" />
+                                        <!-- Sea bed -->
+                                        <path d="M 0 130 Q 100 110 200 130 T 400 120 L 400 150 L 0 150 Z" fill="#064e3b" />
+                                        <!-- Submarine cable -->
+                                        <path d="M 0 130 Q 100 115 200 135 T 400 125" stroke="#fcd34d" stroke-width="6" fill="none" />
+                                    </svg>
+                                    <div><strong>Saluran Bawah Laut:</strong> Menggunakan kabel <i>submarine</i> berlapis baja pelindung untuk menyuplai pulau kecil terdekat melewati perairan.</div>
+                                </div>
+                            </div>
+
+                            <h4 style="margin-top: 1rem;">4. Menurut Susunan Saluran (Konfigurasi Udara)</h4>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.5rem; margin:1.5rem 0;">
+                                <!-- Horizontal -->
+                                <div style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #ef4444; text-align: center;">
+                                    <svg viewBox="0 0 200 200" width="120" height="120" style="background:#e0f2fe; border-radius: 50%; margin-bottom:1rem;">
+                                        <rect x="95" y="80" width="10" height="120" fill="#94a3b8" />
+                                        <rect x="40" y="75" width="120" height="10" fill="#64748b" />
+                                        <circle cx="50" cy="70" r="6" fill="#ef4444" />
+                                        <circle cx="100" cy="70" r="6" fill="#f59e0b" />
+                                        <circle cx="150" cy="70" r="6" fill="#10b981" />
+                                    </svg>
+                                    <h5 style="color:var(--text-main); margin-bottom:0.5rem;">Konfigurasi Horizontal</h5>
+                                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0;">Tiga kabel fasa disusun mendatar. Rentan bersentuhan jika tiupan angin kencang.</p>
+                                </div>
+                                <!-- Vertikal -->
+                                <div style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #3b82f6; text-align: center;">
+                                    <svg viewBox="0 0 200 200" width="120" height="120" style="background:#e0f2fe; border-radius: 50%; margin-bottom:1rem;">
+                                        <rect x="80" y="40" width="10" height="160" fill="#94a3b8" />
+                                        <!-- brackets -->
+                                        <rect x="90" y="60" width="20" height="8" fill="#64748b" />
+                                        <rect x="90" y="100" width="20" height="8" fill="#64748b" />
+                                        <rect x="90" y="140" width="20" height="8" fill="#64748b" />
+                                        
+                                        <circle cx="115" cy="64" r="6" fill="#ef4444" />
+                                        <circle cx="115" cy="104" r="6" fill="#f59e0b" />
+                                        <circle cx="115" cy="144" r="6" fill="#10b981" />
+                                    </svg>
+                                    <h5 style="color:var(--text-main); margin-bottom:0.5rem;">Konfigurasi Vertikal</h5>
+                                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0;">Disusun atas-bawah. Cocok untuk area pinggir jalan sempit, hemat ruang bebas (ROW).</p>
+                                </div>
+                                <!-- Delta -->
+                                <div style="background:rgba(0,0,0,0.15); padding:1rem; border-radius:12px; border:1px solid #10b981; text-align: center;">
+                                    <svg viewBox="0 0 200 200" width="120" height="120" style="background:#e0f2fe; border-radius: 50%; margin-bottom:1rem;">
+                                        <rect x="95" y="40" width="10" height="160" fill="#94a3b8" />
+                                        <rect x="60" y="90" width="80" height="10" fill="#64748b" />
+                                        
+                                        <!-- Top phase -->
+                                        <rect x="90" y="40" width="20" height="8" fill="#64748b" />
+                                        <circle cx="100" cy="35" r="6" fill="#ef4444" />
+                                        <!-- Bottom phases -->
+                                        <circle cx="70" cy="85" r="6" fill="#f59e0b" />
+                                        <circle cx="130" cy="85" r="6" fill="#10b981" />
+                                    </svg>
+                                    <h5 style="color:var(--text-main); margin-bottom:0.5rem;">Konfigurasi Delta</h5>
+                                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0;">Membentuk segitiga. Kompromi terbaik antara jarak aman & penghematan ruang tiang.</p>
+                                </div>
+                            </div>
+
+                            <div class="card-real-life">
+                                <strong><i class="fas fa-lightbulb" style="color:var(--warning)"></i> Contoh di Kehidupan Nyata:</strong><br>
+                                
+                                <div style="background: rgba(0,0,0,0.2); border-radius: 12px; overflow: hidden; border: 1px solid var(--accent); margin: 1.5rem 0;">
+                                    <svg viewBox="0 0 500 250" width="100%" height="auto" style="display: block; background: linear-gradient(to bottom, #87CEEB 0%, #a7f3d0 100%);">
+                                        <!-- Ground -->
+                                        <rect x="0" y="220" width="500" height="30" fill="#22c55e"/>
+                                        <rect x="0" y="230" width="500" height="20" fill="#16a34a"/>
+                                        
+                                        <!-- House -->
+                                        <rect x="350" y="120" width="100" height="100" fill="#fef3c7"/>
+                                        <polygon points="330,120 400,60 470,120" fill="#ef4444"/>
+                                        <rect x="380" y="160" width="30" height="60" fill="#d97706"/>
+                                        <!-- kWh meter -->
+                                        <rect x="360" y="150" width="15" height="25" fill="#94a3b8"/>
+                                        <circle cx="367.5" cy="160" r="4" fill="#10b981"/>
+                                        
+                                        <!-- Utility Pole -->
+                                        <rect x="100" y="50" width="15" height="170" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+                                        
+                                        <!-- JTM (Primer) 20kV part -->
+                                        <rect x="60" y="70" width="95" height="8" fill="#64748b"/>
+                                        <path d="M 70 65 L 70 50 M 107.5 65 L 107.5 50 M 145 65 L 145 50" stroke="#f1f5f9" stroke-width="4"/>
+                                        <!-- 3 bare wires -->
+                                        <path d="M 0 45 Q 35 60 70 50 Q 200 30 500 40" stroke="#475569" stroke-width="1.5" fill="none"/>
+                                        <path d="M 0 55 Q 50 65 107.5 50 Q 250 40 500 60" stroke="#475569" stroke-width="1.5" fill="none"/>
+                                        <path d="M 0 65 Q 60 70 145 50 Q 300 50 500 80" stroke="#475569" stroke-width="1.5" fill="none"/>
+                                        <!-- Label JTM -->
+                                        <rect x="10" y="10" width="100" height="20" rx="5" fill="#3b82f6"/>
+                                        <text x="60" y="24" fill="white" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">JTM 20.000 V</text>
+                                        
+                                        <!-- Transformer -->
+                                        <rect x="85" y="90" width="45" height="50" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                                        <!-- Wires from JTM to Trafo -->
+                                        <path d="M 70 50 L 90 90 M 107.5 50 L 107.5 90 M 145 50 L 125 90" stroke="#475569" stroke-width="1"/>
+                                        
+                                        <!-- JTR (Sekunder) 220V part -->
+                                        <!-- Twisted cable leaving Trafo and attaching to pole -->
+                                        <circle cx="107.5" cy="160" r="5" fill="#1e293b"/>
+                                        <path d="M 107.5 140 L 107.5 160" stroke="#1e293b" stroke-width="4"/>
+                                        <!-- Twisted cable going to houses -->
+                                        <path d="M 0 150 Q 50 170 107.5 160 Q 200 180 360 150" stroke="#1e293b" stroke-width="4" fill="none" stroke-dasharray="6, 2"/>
+                                        <!-- Label JTR -->
+                                        <rect x="160" y="170" width="100" height="20" rx="5" fill="#10b981"/>
+                                        <text x="210" y="184" fill="white" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">JTR 220 V</text>
+                                    </svg>
+                                </div>
+                                <p style="margin-bottom: 0;">Kabel <i>twisted</i> hitam besar (JTR) yang mengular di tiang beton depan rumah Anda menuju kWh meter adalah <strong>Distribusi Sekunder 220V</strong>. Di bagian puncak tiang yang sama, terdapat tiga kabel telanjang terpisah jarak (JTM) yang membawa tegangan <strong>20.000 Volt (Distribusi Primer)</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMULASI SECTION -->
+        <section id="simulasi" class="container section-view">
+            <h1 class="gradient-text"><i class="fas fa-network-wired"></i> Simulasi Jaringan</h1>
+            <p><strong>Misi Anda:</strong> Bangun infrastruktur listrik untuk "Kota Cyber". Anda memiliki budget Rp
+                10.000 Miliar dan harus mensuplai 500 MW tanpa menyebabkan kerusakan lingkungan berlebih atau pemadaman
+                akibat badai!</p>
+
+            <div class="sim-container">
+                <div class="sim-panel">
+                    <div class="sim-stats">
+                        <div class="stat-box">
+                            <div style="font-size:0.8rem;color:#cbd5e1">Budget Sisa</div>
+                            <div class="stat-value" id="sim-budget">Rp 10.000M</div>
+                        </div>
+                        <div class="stat-box">
+                            <div style="font-size:0.8rem;color:#cbd5e1">Kapasitas Disuplai</div>
+                            <div class="stat-value" id="sim-capacity">0 MW</div>
+                        </div>
+                        <div class="stat-box">
+                            <div style="font-size:0.8rem;color:#cbd5e1">Risiko Badai</div>
+                            <div class="stat-value" id="sim-risk">Rendah</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Pembangkit -->
+                    <h3 style="margin-top:1.5rem">1. Pilih Pembangkit Listrik</h3>
+                    <div class="sim-grid" id="grid-pembangkit">
+                        <div class="sim-option" data-cost="3000" data-cap="600" data-type="PLTU"
+                            onclick="selectOption('pembangkit', this)">
+                            <svg viewBox="0 0 100 100" width="60" height="60" style="margin-bottom: 0.5rem;">
+                                <rect x="10" y="40" width="80" height="50" fill="#64748b" />
+                                <rect x="25" y="10" width="15" height="50" fill="#f87171" />
+                                <rect x="60" y="10" width="15" height="50" fill="#f87171" />
+                                <circle cx="32" cy="0" r="10" fill="#cbd5e1" opacity="0.8" />
+                                <circle cx="67" cy="0" r="10" fill="#cbd5e1" opacity="0.8" />
+                            </svg>
+                            <div style="margin-top:8px;font-weight:bold">PLTU Batu Bara</div>
+                            <div style="font-size:0.8rem">Biaya: Rp 3.000M<br>Cap: 600 MW<br>Polusi: Tinggi</div>
+                        </div>
+                        <div class="sim-option" data-cost="5000" data-cap="550" data-type="PLTGU"
+                            onclick="selectOption('pembangkit', this)">
+                            <svg viewBox="0 0 100 100" width="60" height="60" style="margin-bottom: 0.5rem;">
+                                <rect x="10" y="50" width="50" height="40" fill="#cbd5e1" />
+                                <rect x="60" y="30" width="30" height="60" fill="#94a3b8" />
+                                <rect x="70" y="10" width="10" height="30" fill="#f59e0b" />
+                                <circle cx="75" cy="5" r="8" fill="#e2e8f0" opacity="0.8" />
+                            </svg>
+                            <div style="margin-top:8px;font-weight:bold">PLTGU Gas-Uap</div>
+                            <div style="font-size:0.8rem">Biaya: Rp 5.000M<br>Cap: 550 MW<br>Polusi: Sedang</div>
+                        </div>
+                        <div class="sim-option" data-cost="7000" data-cap="500" data-type="PLTP"
+                            onclick="selectOption('pembangkit', this)">
+                            <svg viewBox="0 0 100 100" width="60" height="60" style="margin-bottom: 0.5rem;">
+                                <path d="M 10 90 L 50 30 L 90 90 Z" fill="#059669" />
+                                <rect x="45" y="60" width="10" height="30" fill="#cbd5e1" />
+                                <circle cx="50" cy="45" r="12" fill="#ffffff" opacity="0.9" />
+                                <circle cx="50" cy="30" r="15" fill="#ffffff" opacity="0.7" />
+                            </svg>
+                            <div style="margin-top:8px;font-weight:bold">PLTP Panas Bumi</div>
+                            <div style="font-size:0.8rem">Biaya: Rp 7.000M<br>Cap: 500 MW<br>Polusi: Rendah</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Transmisi -->
+                    <h3 style="margin-top:1.5rem">2. Pilih Jaringan Transmisi</h3>
+                    <div class="sim-grid" id="grid-transmisi">
+                        <div class="sim-option" data-cost="1000" data-cap="300" data-type="SUTT"
+                            onclick="selectOption('transmisi', this)">
+                            <svg viewBox="0 0 100 100" width="60" height="60" style="margin-bottom: 0.5rem;">
+                                <path d="M 40 90 L 50 20 L 60 90 Z" fill="none" stroke="#94a3b8" stroke-width="2" />
+                                <path d="M 30 40 L 70 40 M 35 60 L 65 60" stroke="#94a3b8" stroke-width="2" />
+                                <path d="M 0 50 Q 50 60 100 50" stroke="#64748b" stroke-width="1.5" fill="none" />
+                            </svg>
+                            <div style="margin-top:8px;font-weight:bold">SUTT 150kV</div>
+                            <div style="font-size:0.8rem">Biaya: Rp 1.000M<br>Max Cap: 300 MW</div>
+                        </div>
+                        <div class="sim-option" data-cost="2000" data-cap="800" data-type="SUTET"
+                            onclick="selectOption('transmisi', this)">
+                            <svg viewBox="0 0 100 100" width="60" height="60" style="margin-bottom: 0.5rem;">
+                                <path d="M 30 90 L 50 10 L 70 90 Z" fill="none" stroke="#3b82f6" stroke-width="3" />
+                                <path d="M 10 30 L 90 30 M 20 55 L 80 55 M 25 75 L 75 75" stroke="#3b82f6" stroke-width="3" />
+                                <path d="M 0 45 Q 50 55 100 45" stroke="#ef4444" stroke-width="2" fill="none" />
+                            </svg>
+                            <div style="margin-top:8px;font-weight:bold">SUTET 500kV</div>
+                            <div style="font-size:0.8rem">Biaya: Rp 2.000M<br>Max Cap: 800 MW</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Distribusi -->
+                    <h3 style="margin-top:1.5rem">3. Pilih Jaringan Distribusi (Kota)</h3>
+                    <div class="sim-grid" id="grid-distribusi">
+                        <div class="sim-option" data-cost="500" data-risk="high" data-type="Udara"
+                            onclick="selectOption('distribusi', this)">
+                            <svg viewBox="0 0 100 100" width="60" height="60" style="margin-bottom: 0.5rem;">
+                                <rect x="45" y="10" width="10" height="80" fill="#94a3b8" />
+                                <rect x="25" y="25" width="50" height="6" fill="#64748b" />
+                                <circle cx="30" cy="20" r="3" fill="#cbd5e1" />
+                                <circle cx="50" cy="20" r="3" fill="#cbd5e1" />
+                                <circle cx="70" cy="20" r="3" fill="#cbd5e1" />
+                                <path d="M 0 15 Q 50 35 100 15" stroke="#475569" stroke-width="1.5" fill="none" />
+                            </svg>
+                            <div style="margin-top:8px;font-weight:bold">Saluran Udara JTM</div>
+                            <div style="font-size:0.8rem">Biaya: Rp 500M<br>Risiko Badai: TINGGI</div>
+                        </div>
+                        <div class="sim-option" data-cost="1500" data-risk="low" data-type="Tanah"
+                            onclick="selectOption('distribusi', this)">
+                            <svg viewBox="0 0 100 100" width="60" height="60" style="margin-bottom: 0.5rem;">
+                                <rect x="0" y="20" width="100" height="20" fill="#94a3b8" />
+                                <rect x="0" y="40" width="100" height="40" fill="#713f12" />
+                                <rect x="0" y="55" width="100" height="15" fill="#f59e0b" opacity="0.3" />
+                                <circle cx="50" cy="62.5" r="5" fill="#ef4444" />
+                                <path d="M 0 30 L 100 30" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 10" />
+                            </svg>
+                            <div style="margin-top:8px;font-weight:bold">Kabel Bawah Tanah</div>
+                            <div style="font-size:0.8rem">Biaya: Rp 1.500M<br>Risiko Badai: AMAN</div>
+                        </div>
+                    </div>
+
+                    <button class="btn" onclick="runSimulation()"><i class="fas fa-bolt"></i> RUN GRID
+                        SIMULATION</button>
+
+                    <div id="sim-result-box" class="sim-result"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KASUS SECTION -->
+        <section id="kasus" class="container section-view">
+            <h1 class="gradient-text"><i class="fas fa-microscope"></i> Studi Kasus</h1>
+            <p>Analisis penerapan instalasi berdasarkan skenario permasalahan di lapangan.</p>
+
+            <div class="card">
+                <h3>Kasus 1: Krisis Energi di Daerah Pegunungan Vulkanik</h3>
+                <span
+                    style="font-size: 0.8rem; color: var(--primary); border: 1px solid var(--primary); padding: 2px 8px; border-radius: 10px; margin-bottom: 10px; display: inline-block;">Sub:
+                    Pembangkit Listrik</span>
+                    
+                <div style="background: rgba(0,0,0,0.15); border-radius: 12px; border: 1px solid #10b981; padding: 1rem; margin: 1rem 0;">
+                    <svg viewBox="0 0 500 200" width="100%" height="auto" style="background: linear-gradient(to bottom, #bae6fd, #e0f2fe); border-radius: 8px;">
+                        <!-- Volcano -->
+                        <path d="M 50 200 L 250 50 L 450 200 Z" fill="#94a3b8" />
+                        <path d="M 210 80 L 250 50 L 290 80 Q 250 110 210 80" fill="#f87171" /> <!-- lava peak -->
+                        <!-- Heat reservoir -->
+                        <ellipse cx="250" cy="180" rx="60" ry="20" fill="#ef4444" opacity="0.6" />
+                        <path d="M 230 180 Q 240 100 250 120 T 270 180" stroke="#fef08a" stroke-width="4" fill="none" opacity="0.8" stroke-dasharray="5 5"/>
+                        <!-- PLTP Plant -->
+                        <rect x="350" y="140" width="60" height="40" fill="#cbd5e1" stroke="#475569" stroke-width="2" />
+                        <!-- Pipes -->
+                        <path d="M 270 170 L 350 170" stroke="#475569" stroke-width="6" fill="none" />
+                        <!-- Steam -->
+                        <circle cx="380" cy="120" r="15" fill="#ffffff" opacity="0.8" />
+                        <circle cx="395" cy="110" r="12" fill="#ffffff" opacity="0.6" />
+                        <circle cx="365" cy="110" r="10" fill="#ffffff" opacity="0.7" />
+                        <!-- Transmission pole -->
+                        <rect x="440" y="120" width="6" height="60" fill="#64748b" />
+                        <rect x="430" y="130" width="26" height="4" fill="#475569" />
+                        <path d="M 410 150 Q 425 140 440 130" stroke="#1e293b" stroke-width="2" fill="none" />
+                        <path d="M 440 130 Q 470 140 500 130" stroke="#1e293b" stroke-width="2" fill="none" />
+                    </svg>
+                </div>
+
+                <p><strong>Permasalahan:</strong> Sebuah kabupaten di area pegunungan vulkanik aktif sering mengalami
+                    pemadaman karena pasokan batu bara untuk PLTU lokal sering tersendat akibat jalan longsor. Selain
+                    itu polusi udara mulai dikeluhkan warga.</p>
+                <p><strong>Solusi Teknis:</strong> Pemerintah daerah sebaiknya membangun <strong>PLTP (Pusat Listrik
+                        Tenaga Panas Bumi)</strong>. Daerah vulkanik memiliki potensi reservoir uap geotermal yang
+                    sangat besar. PLTP tidak memerlukan transportasi bahan bakar secara terus menerus karena sumber
+                    panasnya ada di tempat (insitu), dan emisi karbonnya mendekati nol, memecahkan masalah logistik dan
+                    polusi sekaligus.</p>
+            </div>
+
+            <div class="card">
+                <h3>Kasus 2: Penyeberangan Listrik Pulau Jawa ke Madura</h3>
+                <span
+                    style="font-size: 0.8rem; color: var(--primary); border: 1px solid var(--primary); padding: 2px 8px; border-radius: 10px; margin-bottom: 10px; display: inline-block;">Sub:
+                    Transmisi Listrik</span>
+                    
+                <div style="background: rgba(0,0,0,0.15); border-radius: 12px; border: 1px solid #3b82f6; padding: 1rem; margin: 1rem 0;">
+                    <svg viewBox="0 0 500 200" width="100%" height="auto" style="background: #bae6fd; border-radius: 8px;">
+                        <!-- Landmasses -->
+                        <!-- Java -->
+                        <path d="M -20 100 Q 50 90 100 120 L 100 200 L -20 200 Z" fill="#22c55e" />
+                        <text x="10" y="150" fill="#064e3b" font-weight="bold" font-family="sans-serif">P. JAWA</text>
+                        <!-- Madura -->
+                        <path d="M 400 120 Q 450 90 520 100 L 520 200 L 400 200 Z" fill="#22c55e" />
+                        <text x="415" y="150" fill="#064e3b" font-weight="bold" font-family="sans-serif">P. MADURA</text>
+                        
+                        <!-- Water -->
+                        <rect x="100" y="120" width="300" height="80" fill="#0284c7" />
+                        
+                        <!-- Ship -->
+                        <path d="M 230 115 L 250 130 L 300 130 L 320 115 Z" fill="#475569" />
+                        <rect x="260" y="100" width="20" height="15" fill="#f87171" />
+                        <rect x="270" y="80" width="5" height="20" fill="#94a3b8" /> <!-- mast -->
+                        
+                        <!-- Seabed -->
+                        <path d="M 100 170 Q 250 190 400 170 L 400 200 L 100 200 Z" fill="#064e3b" />
+                        
+                        <!-- Submarine Cable -->
+                        <path d="M 80 110 Q 90 150 150 180 Q 250 190 350 180 Q 410 150 420 110" stroke="#fcd34d" stroke-width="6" fill="none" />
+                        <path d="M 80 110 Q 90 150 150 180 Q 250 190 350 180 Q 410 150 420 110" stroke="#000000" stroke-width="2" stroke-dasharray="8 8" fill="none" opacity="0.5"/>
+                        <!-- Substations -->
+                        <rect x="60" y="90" width="30" height="20" fill="#64748b" />
+                        <rect x="410" y="90" width="30" height="20" fill="#64748b" />
+                    </svg>
+                </div>
+
+                <p><strong>Permasalahan:</strong> Kebutuhan listrik di Pulau Madura meningkat tajam akibat
+                    industrialisasi, namun pulau tersebut tidak memiliki pembangkit besar. Listrik harus disuplai dari
+                    PLTU Paiton di Pulau Jawa melewati Selat Madura.</p>
+                <p><strong>Solusi Teknis:</strong> Pemasangan <strong>Saluran Kabel Tegangan Tinggi (SKTT) Bawah Laut
+                        (Submarine Cable) 150 kV</strong>. Karena selat Madura dilewati banyak kapal besar, penggunaan
+                    transmisi udara akan mengganggu lalu lintas pelayaran. Kabel bawah laut dirancang dengan pelindung
+                    armor baja ekstra (Armoured Cable) agar tahan terhadap tekanan hidrostatis air laut dan jangkar
+                    kapal.</p>
+            </div>
+
+            <div class="card">
+                <h3>Kasus 3: Bahaya Pohon Tumbang di Area Hutan Tropis</h3>
+                <span
+                    style="font-size: 0.8rem; color: var(--primary); border: 1px solid var(--primary); padding: 2px 8px; border-radius: 10px; margin-bottom: 10px; display: inline-block;">Sub:
+                    Distribusi Listrik</span>
+                    
+                <div style="background: rgba(0,0,0,0.15); border-radius: 12px; border: 1px solid #ef4444; padding: 1rem; margin: 1rem 0;">
+                    <svg viewBox="0 0 500 200" width="100%" height="auto" style="background: #e0f2fe; border-radius: 8px;">
+                        <!-- Divider Line -->
+                        <line x1="250" y1="0" x2="250" y2="200" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5" />
+                        
+                        <!-- BEFORE (Problem) -->
+                        <text x="125" y="25" fill="#ef4444" font-weight="bold" font-family="sans-serif" text-anchor="middle">MASALAH: Horizontal Telanjang</text>
+                        <!-- Tree -->
+                        <path d="M 30 200 L 50 100 L 70 200 Z" fill="#713f12" /> <!-- trunk -->
+                        <circle cx="50" cy="90" r="40" fill="#22c55e" opacity="0.8" />
+                        <circle cx="80" cy="110" r="30" fill="#16a34a" opacity="0.8" />
+                        <circle cx="20" cy="110" r="30" fill="#16a34a" opacity="0.8" />
+                        
+                        <!-- Pole Horizontal -->
+                        <rect x="170" y="80" width="10" height="120" fill="#94a3b8" />
+                        <rect x="130" y="90" width="90" height="8" fill="#64748b" />
+                        <!-- Wires (Red, Yellow, Green) -->
+                        <line x1="140" y1="85" x2="0" y2="85" stroke="#475569" stroke-width="2" />
+                        <line x1="175" y1="85" x2="0" y2="85" stroke="#475569" stroke-width="2" />
+                        <line x1="210" y1="85" x2="100" y2="85" stroke="#475569" stroke-width="2" />
+                        
+                        <!-- Branch falling on wires -->
+                        <path d="M 80 110 Q 110 80 150 85" stroke="#713f12" stroke-width="4" fill="none" />
+                        <path d="M 140 70 L 160 100 M 160 70 L 140 100" stroke="#f59e0b" stroke-width="4" /> <!-- Spark -->
+                        <text x="150" y="60" fill="#ef4444" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">KORSLET!</text>
+
+
+                        <!-- AFTER (Solution) -->
+                        <text x="375" y="25" fill="#10b981" font-weight="bold" font-family="sans-serif" text-anchor="middle">SOLUSI: Vertikal Twisted</text>
+                        <!-- Tree -->
+                        <path d="M 280 200 L 300 100 L 320 200 Z" fill="#713f12" /> <!-- trunk -->
+                        <circle cx="300" cy="90" r="40" fill="#22c55e" opacity="0.8" />
+                        <circle cx="330" cy="110" r="30" fill="#16a34a" opacity="0.8" />
+                        <circle cx="270" cy="110" r="30" fill="#16a34a" opacity="0.8" />
+                        
+                        <!-- Pole Vertical -->
+                        <rect x="420" y="80" width="10" height="120" fill="#94a3b8" />
+                        <rect x="410" y="100" width="10" height="6" fill="#64748b" />
+                        <rect x="410" y="120" width="10" height="6" fill="#64748b" />
+                        <rect x="410" y="140" width="10" height="6" fill="#64748b" />
+                        
+                        <!-- Twisted Cable -->
+                        <path d="M 410 120 Q 380 130 250 120" stroke="#1e293b" stroke-width="5" fill="none" stroke-dasharray="8 3" />
+                        
+                        <!-- Branch safely away -->
+                        <path d="M 330 110 Q 350 90 370 100" stroke="#713f12" stroke-width="4" fill="none" />
+                        <text x="380" y="160" fill="#10b981" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">AMAN!</text>
+
+                    </svg>
+                </div>
+
+                <p><strong>Permasalahan:</strong> Sebuah jaringan distribusi 20kV menyuplai desa melewati area hutan
+                    lebat. Saat musim hujan yang disertai angin kencang, ranting pohon sering menyentuh kabel telanjang
+                    sehingga menyebabkan <i>short circuit</i> (korsleting) antar fasa (konfigurasi horizontal).</p>
+                <p><strong>Solusi Teknis:</strong> Ada tiga langkah yang bisa diambil:
+                    <br>1. Mengganti Konduktor Telanjang (AAAC) menjadi <strong>Kabel Berisolasi (Twisted
+                        Cable/XLPE)</strong> agar saat tertimpa ranting ringan tidak langsung korslet.
+                    <br>2. Merubah <strong>Konfigurasi Horizontal menjadi Vertikal</strong>, sehingga ruang bebas (Right
+                    of Way/ROW) yang dibutuhkan di sisi kiri-kanan tiang menjadi lebih sempit, menjauhi dahan pohon.
+                    <br>3. Melakukan pemangkasan (rabas-rabas) rutin pada radius jarak aman.
+                </p>
+            </div>
+        </section>
+
+        <!-- LATIHAN SOAL SECTION -->
+        <section id="latihan" class="container section-view">
+            <h1 class="gradient-text"><i class="fas fa-pen-to-square"></i> Evaluasi Kompetensi</h1>
+            <p>Jawablah 25 pertanyaan pilihan ganda berikut untuk menguji pemahaman Anda.</p>
+
+            <div class="quiz-container" id="quiz-container">
+                <div class="question-number" id="q-number">Soal 1 dari 25</div>
+                <div id="q-img" style="text-align:center; margin: 1rem 0; display:none;"></div>
+                <div class="question-text" id="q-text">Loading question...</div>
+
+                <div id="options-container">
+                    <!-- Options injected by JS -->
+                </div>
+
+                <div class="quiz-nav">
+                    <button class="btn" id="btn-prev" onclick="navQuiz(-1)"
+                        style="display:none; background: #334155;">Kembali</button>
+                    <button class="btn" id="btn-next" onclick="navQuiz(1)">Selanjutnya</button>
+                    <button class="btn" id="btn-submit" onclick="submitQuiz()"
+                        style="display:none; background: #10b981;">Lihat Skor</button>
+                </div>
+            </div>
+
+            <div class="quiz-container score-board" id="score-board">
+                <h2>Evaluasi Selesai!</h2>
+                <p>Berikut adalah hasil pengerjaan Anda:</p>
+                <div class="score-circle" id="final-score">0</div>
+                <h3 id="score-message">Luar Biasa!</h3>
+                <button class="btn" onclick="location.reload()" style="max-width: 200px; margin: 1rem auto 0 auto;">Coba
+                    Lagi</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- NAVIGATION LOGIC ---
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.section-view');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Update Nav
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+
+                // Update Section
+                const targetId = item.getAttribute('data-target');
+                sections.forEach(sec => {
+                    sec.classList.remove('active');
+                    if (sec.id === targetId) sec.classList.add('active');
+                });
+                window.scrollTo(0, 0);
+            });
+        });
+
+        // --- ACCORDION LOGIC ---
+        const accordions = document.querySelectorAll('.accordion-header');
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function () {
+                this.classList.toggle('active');
+                const content = this.nextElementSibling;
+                content.classList.toggle('active');
+            });
+        });
+
+        // --- SIMULATION LOGIC ---
+        let simState = {
+            budget: 10000,
+            pembangkit: null,
+            transmisi: null,
+            distribusi: null
+        };
+
+        function selectOption(category, element) {
+            // Remove selection in same category
+            const siblings = document.getElementById(`grid-${category}`).children;
+            for (let el of siblings) el.classList.remove('selected');
+
+            // Add selection
+            element.classList.add('selected');
+
+            // Save data
+            simState[category] = {
+                type: element.getAttribute('data-type'),
+                cost: parseInt(element.getAttribute('data-cost')),
+                cap: parseInt(element.getAttribute('data-cap') || 0),
+                risk: element.getAttribute('data-risk') || 'low'
+            };
+
+            updateSimStats();
+        }
+
+        function updateSimStats() {
+            let totalCost = 0;
+            let currentCap = 0;
+            let risk = "Rendah";
+
+            if (simState.pembangkit) {
+                totalCost += simState.pembangkit.cost;
+                currentCap = simState.pembangkit.cap;
+            }
+            if (simState.transmisi) {
+                totalCost += simState.transmisi.cost;
+                // Capacity is bottlenecked by transmission
+                currentCap = Math.min(currentCap, simState.transmisi.cap);
+            }
+            if (simState.distribusi) {
+                totalCost += simState.distribusi.cost;
+                if (simState.distribusi.risk === 'high') risk = "TINGGI";
+            }
+
+            // Format number to Indonesian style (e.g., 1.500)
+            const formattedTotalCost = new Intl.NumberFormat('id-ID').format(10000 - totalCost);
+            document.getElementById('sim-budget').innerText = `Rp ${formattedTotalCost}M`;
+            document.getElementById('sim-capacity').innerText = `${currentCap} MW`;
+
+            const riskEl = document.getElementById('sim-risk');
+            riskEl.innerText = risk;
+            riskEl.style.color = risk === 'TINGGI' ? 'var(--danger)' : 'var(--text-main)';
+        }
+
+        function runSimulation() {
+            const resBox = document.getElementById('sim-result-box');
+            resBox.className = 'sim-result'; // reset
+
+            if (!simState.pembangkit || !simState.transmisi || !simState.distribusi) {
+                resBox.innerHTML = "<i class='fas fa-exclamation-triangle'></i> Anda belum memilih semua komponen infrastruktur!";
+                resBox.classList.add('fail');
+                return;
+            }
+
+            let totalCost = simState.pembangkit.cost + simState.transmisi.cost + simState.distribusi.cost;
+            let finalCap = Math.min(simState.pembangkit.cap, simState.transmisi.cap);
+            let targetCap = 500;
+
+            if (totalCost > 10000) {
+                resBox.innerHTML = "<i class='fas fa-times-circle'></i> <strong>SIMULASI GAGAL!</strong> Proyek overbudget. Dana tidak mencukupi untuk membangun jaringan ini.";
+                resBox.classList.add('fail');
+                return;
+            }
+
+            if (finalCap < targetCap) {
+                resBox.innerHTML = `<i class='fas fa-times-circle'></i> <strong>SIMULASI GAGAL!</strong> Kapasitas suplai (${finalCap} MW) tidak mencukupi kebutuhan kota (${targetCap} MW). Terjadi Blackout beruntun!`;
+                resBox.classList.add('fail');
+                return;
+            }
+
+            if (simState.pembangkit.type === "PLTU" && simState.distribusi.risk === "high") {
+                resBox.innerHTML = "<i class='fas fa-times-circle'></i> <strong>SIMULASI GAGAL!</strong> Sebuah badai tropis parah melanda kota! Saluran Udara distribusi hancur tertimpa pohon. Kota lumpuh walau pembangkit kuat.";
+                resBox.classList.add('fail');
+                return;
+            }
+
+            // Success scenario
+            let extraMsg = "";
+            if (simState.pembangkit.type === "PLTP") extraMsg = "Masyarakat sangat senang dengan udara kota yang bersih bebas emisi.";
+
+            const formattedLeftover = new Intl.NumberFormat('id-ID').format(10000 - totalCost);
+            resBox.innerHTML = `<i class='fas fa-check-circle'></i> <strong>SIMULASI BERHASIL!</strong> Infrastruktur berfungsi sempurna. Suplai ${finalCap}MW mencukupi. Sisa Dana: Rp ${formattedLeftover} Miliar. ${extraMsg}`;
+            resBox.classList.add('success');
+        }
+
+        // --- QUIZ LOGIC ---
+        const quizData = [
+            { q: "Pusat listrik yang memanfaatkan tekanan uap air untuk memutar turbin disebut...", o: ["PLTA", "PLTG", "PLTU", "PLTD", "PLTS"], a: 2 },
+            { q: "Sumber energi utama yang digunakan pada Pembangkit Listrik Tenaga Panas Bumi (PLTP) adalah...", o: ["Batu bara", "Gas alam", "Uap panas dari dalam bumi", "Aliran air sungai", "Reaksi fisi nuklir"], a: 2 },
+            { q: "Di Indonesia, tegangan yang digunakan pada Saluran Udara Tegangan Ekstra Tinggi (SUTET) berkisar antara...", o: ["220 - 380 Volt", "20 kV", "30 - 150 kV", "200 - 500 kV", "1000 kV"], a: 3 },
+            { q: "Manakah yang BUKAN merupakan keuntungan dari penggunaan Saluran Kabel Tanah (Underground Cable)?", o: ["Estetika kota terjaga", "Aman dari gangguan cuaca ekstrem", "Tidak membahayakan layang-layang/burung", "Biaya instalasi dan perawatan sangat murah", "Ruang bebas (ROW) yang dibutuhkan kecil"], a: 3 },
+            { q: "PLTGU merupakan pembangkit yang memiliki efisiensi tinggi karena...", o: ["Menggunakan uranium sebagai bahan bakar", "Menggabungkan turbin gas dan uap dimana gas buang PLTG memanaskan air PLTU", "Menggunakan mesin diesel bertenaga besar", "Dibangun di daerah pegunungan", "Menggunakan angin dan sinar matahari sekaligus"], a: 1 },
+            { q: "Jaringan Distribusi Primer di Indonesia (JTM) umumnya menggunakan level tegangan...", o: ["380 V", "220 V", "20 kV", "150 kV", "500 kV"], a: 2 },
+            { q: "Tegangan yang masuk ke rumah pelanggan biasa (1 fasa) dari Jaringan Distribusi Sekunder adalah sebesar...", o: ["20 kV", "11 kV", "380 V", "220 V", "110 V"], a: 3 },
+            { q: "Alat yang berfungsi menurunkan tegangan dari jaringan transmisi (misal 150kV) ke jaringan distribusi primer (20kV) terdapat pada...", o: ["Pembangkit", "Gardu Induk", "Gardu Distribusi / Trafo Tiang", "KWH Meter", "Panel Hubung Bagi"], a: 2, img: `<svg viewBox="0 0 200 200" width="100%" height="auto" style="max-width:180px; background:#fff7ed; border-radius:8px; border:1px solid #fdba74; padding:0.5rem;"><rect x="90" y="20" width="20" height="160" fill="#cbd5e1" /><rect x="65" y="70" width="70" height="60" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="2" /><path d="M 65 85 L 135 85 M 65 100 L 135 100 M 65 115 L 135 115" stroke="#b45309" stroke-width="2" /><path d="M 80 40 L 80 70 M 100 40 L 100 70 M 120 40 L 120 70" stroke="#475569" stroke-width="2" /></svg>` },
+            { q: "Apa kepanjangan dari PLTD?", o: ["Pusat Listrik Tenaga Dinamis", "Pusat Listrik Tenaga Diesel", "Pusat Listrik Tenaga Daya", "Pusat Listrik Tenaga Daerah", "Pusat Listrik Tegangan Distribusi"], a: 1 },
+            { q: "Isolasi yang digunakan pada Saluran Isolasi Gas (GIS) umumnya menggunakan gas jenis...", o: ["Oksigen (O2)", "Nitrogen (N2)", "Karbon Dioksida (CO2)", "Sulfur Heksafluorida (SF6)", "Helium (He)"], a: 3 },
+            { q: "Mengapa sistem transmisi listrik jarak jauh dirancang menggunakan tegangan ekstra tinggi?", o: ["Agar kabel lebih cepat panas", "Untuk menurunkan daya yang dikirim", "Untuk memperkecil arus sehingga rugi-rugi daya (losses) pada kabel berkurang", "Karena diwajibkan oleh undang-undang tanpa alasan teknis", "Agar generator berputar lebih cepat"], a: 2 },
+            { q: "Transmisi SUTT (Saluran Udara Tegangan Tinggi) beroperasi pada range tegangan...", o: ["220 - 380 V", "20 kV", "30 - 150 kV", "200 - 500 kV", "Lebih dari 500 kV"], a: 2 },
+            { q: "Saluran distribusi 3 fasa yang susunan kabelnya berbentuk segitiga disebut konfigurasi...", o: ["Horizontal", "Vertikal", "Diagonal", "Delta", "Lingkaran"], a: 3, img: `<svg viewBox="0 0 200 150" width="100%" height="auto" style="max-width:180px; background:#e0f2fe; border-radius:8px; padding:0.5rem; border:1px solid #bae6fd;"><rect x="95" y="20" width="10" height="130" fill="#94a3b8" /><rect x="60" y="70" width="80" height="8" fill="#64748b" /><rect x="90" y="20" width="20" height="6" fill="#64748b" /><circle cx="100" cy="15" r="6" fill="#ef4444" /><circle cx="70" cy="65" r="6" fill="#f59e0b" /><circle cx="130" cy="65" r="6" fill="#10b981" /></svg>` },
+            { q: "Jika jalanan di suatu daerah sangat sempit, konfigurasi saluran udara distribusi yang paling tepat agar tidak memakan ruang ke samping adalah konfigurasi...", o: ["Horizontal", "Delta", "Segi empat", "Vertikal", "Melingkar"], a: 3 },
+            { q: "Kelemahan paling utama dari Saluran Bawah Laut (Submarine Cable) adalah...", o: ["Tidak bisa mengalirkan listrik 3 fasa", "Rentan tersambar petir", "Biaya pemasangan sangat mahal dan perbaikan sulit jika terjadi kerusakan", "Arus laut akan menyetrum ikan", "Mengganggu sinyal radio"], a: 2 },
+            { q: "Pembangkit yang mengubah energi potensial air (ketinggian) menjadi energi mekanik pemutar turbin adalah...", o: ["PLTG", "PLTA", "PLTU", "PLTN", "PLTD"], a: 1 },
+            { q: "Gardu yang berfungsi untuk menurunkan tegangan 20kV menjadi tegangan rendah 380V/220V yang disalurkan langsung ke perumahan disebut...", o: ["Gardu Induk", "Gardu Transmisi", "Gardu Pembangkit", "Gardu Distribusi", "Gardu Paralel"], a: 3 },
+            { q: "Kabel telanjang yang digantung pada tiang distribusi dan sangat rentan terhadap gangguan dahan pohon biasa disebut saluran...", o: ["Overhead lines (Saluran Udara)", "Underground lines", "Submarine lines", "GIS lines", "Fiber optic lines"], a: 0 },
+            { q: "Bahan bakar yang digunakan pada PLTN (Pusat Listrik Tenaga Nuklir) untuk memanaskan air adalah...", o: ["Batu bara", "Uranium", "Minyak Bumi", "Gas Alam", "Biomassa"], a: 1 },
+            { q: "Pada tiang listrik pinggir jalan, kabel pilin (twisted) hitam besar yang letaknya di bawah transformator adalah bagian dari sistem...", o: ["Transmisi SUTET", "Transmisi SUTT", "Distribusi Primer (JTM)", "Distribusi Sekunder (JTR)", "Sistem Telekomunikasi"], a: 3 },
+            { q: "Sistem tegangan distribusi berdasarkan bentuk tegangannya didominasi oleh sistem...", o: ["Arus Searah (DC)", "Arus Bolak-balik (AC)", "Gelombang Radio", "Gelombang Mikro", "Arus Statis"], a: 1 },
+            { q: "Isolator yang bentuknya seperti piringan tersusun memanjang ke bawah pada menara transmisi disebut...", o: ["Isolator Tumpu (Pin)", "Isolator Gantung (Suspension)", "Isolator Tarik (Strain)", "Isolator Cincin", "Isolator Tabung"], a: 1, img: `<svg viewBox="0 0 100 200" width="100%" height="auto" style="max-width:100px; background:#f1f5f9; border-radius:8px; padding:0.5rem; border:1px solid #cbd5e1;"><rect x="10" y="20" width="80" height="10" fill="#64748b" /><path d="M 50 30 L 50 150" stroke="#94a3b8" stroke-width="4" /><path d="M 30 50 Q 50 70 70 50 M 30 80 Q 50 100 70 80 M 30 110 Q 50 130 70 110" stroke="#cbd5e1" stroke-width="6" fill="none" /><circle cx="50" cy="155" r="4" fill="#ef4444" /></svg>` },
+            { q: "Salah satu upaya pencegahan agar jaringan distribusi udara primer tidak terganggu oleh pohon adalah dengan...", o: ["Menebang tiang listrik", "Melakukan rabas-rabas (pemangkasan pohon di sekitar jaringan)", "Mengecat kabel dengan warna hijau", "Mengganti arus AC menjadi DC", "Mematikan listrik saat siang hari"], a: 1 },
+            { q: "Pembangkit listrik (Thermo) yang sering dijadikan pembangkit cadangan/beban puncak karena proses startup-nya yang cepat adalah...", o: ["PLTU dan PLTN", "PLTD dan PLTG", "PLTP dan PLTA", "PLTN dan PLTD", "PLTU dan PLTP"], a: 1 },
+            { q: "Pada Gardu Induk, peralatan utama yang bertugas merubah besaran tegangan adalah...", o: ["Generator", "Transformator Daya (Trafo)", "Turbin", "Kapasitor", "Baterai"], a: 1 }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        function renderQuestion() {
+            const q = quizData[currentQuestion];
+            document.getElementById('q-number').innerText = `Soal ${currentQuestion + 1} dari ${quizData.length}`;
+            
+            const imgContainer = document.getElementById('q-img');
+            if (q.img) {
+                imgContainer.innerHTML = q.img;
+                imgContainer.style.display = 'block';
+            } else {
+                imgContainer.innerHTML = '';
+                imgContainer.style.display = 'none';
+            }
+            
+            document.getElementById('q-text').innerText = q.q;
+
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+
+            q.o.forEach((optText, index) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optDiv.classList.add('selected');
+                }
+                optDiv.innerHTML = `<strong>${labels[index]}.</strong> ${optText}`;
+                optDiv.onclick = () => selectAnswer(index);
+                optContainer.appendChild(optDiv);
+            });
+
+            document.getElementById('btn-prev').style.display = currentQuestion > 0 ? 'block' : 'none';
+
+            if (currentQuestion === quizData.length - 1) {
+                document.getElementById('btn-next').style.display = 'none';
+                document.getElementById('btn-submit').style.display = 'block';
+                // Adjust width if prev is hidden
+                document.getElementById('btn-submit').style.width = currentQuestion > 0 ? '48%' : '100%';
+            } else {
+                document.getElementById('btn-next').style.display = 'block';
+                document.getElementById('btn-submit').style.display = 'none';
+                document.getElementById('btn-next').style.width = currentQuestion > 0 ? '48%' : '100%';
+            }
+        }
+
+        function selectAnswer(index) {
+            userAnswers[currentQuestion] = index;
+            renderQuestion(); // Re-render to show selection
+        }
+
+        function navQuiz(step) {
+            currentQuestion += step;
+            renderQuestion();
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            // Check if all answered
+            let unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (!confirm(`Anda memiliki ${unanswered} soal yang belum dijawab. Yakin ingin mengumpulkan?`)) {
+                    return;
+                }
+            }
+
+            for (let i = 0; i < quizData.length; i++) {
+                if (userAnswers[i] === quizData[i].a) {
+                    score += 4; // 25 * 4 = 100
+                }
+            }
+
+            document.getElementById('quiz-container').style.display = 'none';
+            const board = document.getElementById('score-board');
+            board.style.display = 'block';
+
+            const scoreEl = document.getElementById('final-score');
+            scoreEl.innerText = score;
+
+            const msgEl = document.getElementById('score-message');
+            if (score >= 80) {
+                scoreEl.style.borderColor = "var(--accent)";
+                scoreEl.style.color = "var(--accent)";
+                msgEl.innerText = "Luar Biasa! Pemahaman Anda sangat baik.";
+            } else if (score >= 60) {
+                scoreEl.style.borderColor = "var(--warning)";
+                scoreEl.style.color = "var(--warning)";
+                msgEl.innerText = "Cukup Bagus! Anda sudah memahami sebagian besar materi.";
+            } else {
+                scoreEl.style.borderColor = "var(--danger)";
+                scoreEl.style.color = "var(--danger)";
+                msgEl.innerText = "Perlu Belajar Lagi! Silakan baca ulang modul materi.";
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        // Init
+        renderQuestion();
+    </script>
+</body>
+
+</html>
